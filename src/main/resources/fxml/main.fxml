@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainRoot" styleClass="dark-theme" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mrtigra.passwordmanger.MainController">
+    <!-- Верхний кастомный заголовок -->
+    <top>
+        <HBox styleClass="custom-title-bar" prefHeight="30">
+            <Label text="Менеджер паролей" styleClass="title-label" />
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- Кнопка свернуть -->
+            <Button fx:id="btnMinimizeLogin" styleClass="title-button" text="_" onAction="#minimizeWindow" />
+            <!-- Кнопка развернуть/восстановить -->
+            <Button fx:id="btnMaximizeLogin" styleClass="title-button" text="□" onAction="#maximizeWindow" />
+            <!-- Кнопка закрыть -->
+            <Button fx:id="btnCloseLogin" styleClass="title-button" text="✕" onAction="#closeWindow" />
+        </HBox>
+    </top>
+    <left>
+        <VBox fx:id="sidePanel" styleClass="side-panel" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <children>
+                <!-- Навигационные кнопки -->
+                <Button fx:id="btnPasswords" text="Пароли" styleClass="nav-button">
+                </Button>
+                <Button fx:id="btnAddEntry" text="Добавить запись" styleClass="nav-button" onAction="#addNewEntry">
+                </Button>
+                <Button fx:id="btnSettings" text="Настройки" styleClass="nav-button" onAction="#openSettings">
+                </Button>
+                <Button fx:id="btnLogout" text="Выйти" styleClass="nav-button" onAction="#handleLogout">
+                </Button>
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </VBox>
+    </left>
+    <center>
+        <AnchorPane fx:id="contentArea" styleClass="content-area" BorderPane.alignment="CENTER">
+            <children>
+                <VBox alignment="CENTER" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <children>
+                        <!-- Панель действий (в верхней части центральной области) -->
+                        <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="toolbar">
+                            <children>
+                                <Button fx:id="btnRefresh" text="Обновить" styleClass="button, action-btn" onAction="#refreshTable">
+                                </Button>
+                                <Button fx:id="btnExport" text="Экспорт" styleClass="button, action-btn" onAction="#exportPasswords">
+                                </Button>
+                                <Button fx:id="btnImport" text="Импорт" styleClass="button, action-btn" onAction="#importPasswords">
+                                </Button>
+                                <!-- Добавьте сюда кнопки редактирования и удаления -->
+                                <Button fx:id="btnEditEntry" text="Редактировать" styleClass="button, action-btn" onAction="#editSelectedEntry" disable="true">
+                                </Button>
+                                <Button fx:id="btnDeleteEntry" text="Удалить" styleClass="button, action-btn" onAction="#deleteSelectedEntry" disable="true">
+                                </Button>
+                            </children>
+                            <padding>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </padding>
+                        </HBox>
+                        <!-- Таблица паролей -->
+                        <TableView fx:id="passwordTable" styleClass="password-table" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colTitle" text="Название" prefWidth="150.0" />
+                                <TableColumn fx:id="colUsername" text="Логин" prefWidth="150.0" />
+                                <TableColumn fx:id="colUrl" text="URL" prefWidth="200.0" />
+                                <TableColumn fx:id="colNotes" text="Примечания" prefWidth="200.0" />
+                                <TableColumn fx:id="colActions" text="Действия" prefWidth="100.0" />
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                            </columnResizePolicy>
+                        </TableView>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </center>
+</BorderPane>

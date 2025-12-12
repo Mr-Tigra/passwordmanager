@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="settingsRoot"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mrtigra.passwordmanger.SettingsController">
+
+    <!-- Кастомная панель заголовка -->
+    <top>
+        <HBox styleClass="custom-title-bar">
+            <Label text="Настройки" styleClass="title-label" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="closeBtn" text="✕" styleClass="title-button" onAction="#closeWindow" />
+        </HBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true">
+            <VBox spacing="15" styleClass="settings-content">
+                <!-- Секция: Внешний вид -->
+                <TitledPane text="Внешний вид" expanded="true" styleClass="settings-section">
+                    <VBox spacing="10" styleClass="content">
+                        <!-- Выбор шрифта -->
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Шрифт:" />
+                            <ComboBox fx:id="fontCombo" prefWidth="200" />
+                        </HBox>
+                        <!-- Переключатель темы -->
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <CheckBox fx:id="darkModeToggle" text="Тёмная тема" selected="true" />
+                        </HBox>
+                    </VBox>
+                </TitledPane>
+
+                <!-- Секция: Безопасность -->
+                <TitledPane text="Безопасность" expanded="true" styleClass="settings-section">
+                    <VBox spacing="10" styleClass="content">
+                        <PasswordField fx:id="currentPasswordField" promptText="Текущий пароль" />
+                        <PasswordField fx:id="newPasswordField" promptText="Новый пароль" />
+                        <PasswordField fx:id="confirmNewPasswordField" promptText="Подтвердите новый пароль" />
+                        <Button fx:id="changePasswordButton" text="Сменить пароль" onAction="#handleChangePassword" styleClass="action-btn" />
+                    </VBox>
+                </TitledPane>
+
+                <!-- Кнопки управления -->
+                <HBox spacing="10" alignment="CENTER_RIGHT" styleClass="dialog-buttons">
+                    <Button fx:id="applySettingsButton" text="Применить" onAction="#handleApply" styleClass="button" />
+                    <Button fx:id="okSettingsButton" text="OK" onAction="#handleOK" styleClass="button" />
+                    <Button fx:id="cancelSettingsButton" text="Отмена" onAction="#handleCancel" styleClass="button" />
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

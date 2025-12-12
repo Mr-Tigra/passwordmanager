@@ -1,0 +1,678 @@
+/* --- Глобальный стиль для тёмной темы --- */
+.root {
+    -fx-background-color: #0F141A;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-family: "Sangyo", "Inter", "Segoe UI", "sans-serif";
+    -fx-font-size: 14px;
+}
+
+/* --- Стили для Label --- */
+.label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 14px;
+}
+
+/* --- Кастомный заголовок окна --- */
+.custom-title-bar {
+    -fx-background-color: #0B0E13; /* Чуть темнее основного фона */
+    -fx-padding: 0 5px;
+    -fx-alignment: CENTER_LEFT;
+}
+.title-label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 10px;
+}
+
+/* --- Минималистичные кнопки-иконки в заголовке (круглые) --- */
+.title-button {
+    -fx-background-color: transparent !important;
+    -fx-border-color: transparent !important;
+    -fx-text-fill: #9370DB !important;
+    -fx-font-family: "Sangyo", "Inter", sans-serif !important;
+    -fx-font-size: 16px !important;
+    -fx-font-weight: bold !important;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+    -fx-pref-width: 60px;
+    -fx-pref-height: 30px;
+    -fx-background-radius: 15px;
+    -fx-alignment: CENTER;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: null;
+}
+.title-button:hover {
+    -fx-text-fill: #B19CD9;
+}
+.title-button:pressed {
+    -fx-text-fill: #7B68EE;
+}
+
+/* --- Стили для TextField и PasswordField --- */
+.text-field, .password-field {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-prompt-text-fill: #64748B;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для TextArea --- */
+.text-area {
+    -fx-background-color: #1E293B; /* Фон оболочки */
+    -fx-text-fill: #CBD5E1;
+    -fx-prompt-text-fill: #64748B;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+/* 🔑 Ключевая часть: фон области прокрутки и содержимого */
+.text-area .scroll-pane {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent;
+}
+
+.text-area .scroll-pane .viewport {
+    -fx-background-color: #1E293B;
+}
+
+.text-area .scroll-pane .content {
+    -fx-background-color: #1E293B;
+}
+
+.text-area:focused {
+    -fx-border-color: #7C3AED;
+}
+
+
+/* --- Стили для Button --- */
+.button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.button:hover {
+    -fx-background-color: #334155;
+}
+.button:pressed {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Специфические стили для кнопок --- */
+.action-btn {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.action-btn:hover {
+    -fx-background-color: #334155;
+}
+.action-btn:pressed {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для CheckBox --- */
+.check-box {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 13px;
+
+    /* --- Ключевое исправление: Цвет галочки --- */
+    /* Устанавливаем цвет для галочки (mark) */
+    -fx-mark-color: white; /* Яркий белый цвет для контраста на тёмном фоне */
+}
+
+/* --- Исправление для состояния "выбрано" --- */
+.check-box:selected {
+    -fx-background-color: #7C3AED; /* Фон при выборе */
+    -fx-text-fill: white;          /* Текст при выборе */
+
+    /* --- Дополнительно: можно усилить контрастность галочки --- */
+    -fx-mark-color: white; /* Убедитесь, что цвет галочки белый даже при выбранном состоянии */
+}
+
+/* --- Необязательно, но полезно: Стиль для самого квадратика (box) --- */
+.check-box .box {
+    /* Можно явно указать цвет границы квадратика */
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-background-color: #1E293B;
+}
+
+.check-box:selected .box {
+    /* Цвет фона квадратика при выборе */
+    -fx-background-color: #7C3AED;
+    /* Цвет границы квадратика при выборе */
+    -fx-border-color: white; /* Белая граница для лучшего контраста */
+}
+
+/* --- Стили для ToggleSwitch --- */
+.toggle-switch {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 2px;
+    -fx-cursor: hand;
+}
+.toggle-switch .toggle-thumb {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 10px;
+    -fx-padding: 4px;
+}
+.toggle-switch:selected {
+    -fx-background-color: #7C3AED;
+}
+.toggle-switch:selected .toggle-thumb {
+    -fx-background-color: white;
+    -fx-translate-x: 20px;
+}
+
+/* --- Стили для ComboBox --- */
+.combo-box {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 13px;
+}
+.combo-box .arrow-button {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+}
+.combo-box .arrow {
+    -fx-background-color: #CBD5E1;
+}
+.combo-box .list-cell {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+}
+.combo-box .list-cell:hover {
+    -fx-background-color: #334155;
+}
+.combo-box .list-cell:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Стили для Slider --- */
+.slider .track {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+}
+.slider .thumb {
+    -fx-background-color: #7C3AED;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+.slider .fill {
+    -fx-background-color: #7C3AED;
+    -fx-background-radius: 4px;
+}
+.slider .tick-label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 12px;
+}
+
+/* --- Стили для HBox с кнопками (dialog-buttons) --- */
+.dialog-buttons {
+    -fx-background-color: #0F141A;
+    -fx-padding: 10px;
+}
+
+/* --- Стили для сообщений об ошибках --- */
+.message-label {
+    -fx-text-fill: #EF4444;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+/* --- Глобальные стили для Alert --- */
+.dialog-pane {
+    -fx-background-color: #0F141A; /* Основной тёмный фон */
+    -fx-border-color: #0F141A;     /* Цвет границы — такой же, как фон, чтобы "исчезла" */
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;        /* Скругление углов, если нужно */
+    -fx-text-fill: #CBD5E1;
+}
+
+.dialog-pane .header-panel .header-text {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .content {
+    -fx-background-color: #0F141A;
+    -fx-border-color: transparent; /* Ключевое! */
+}
+
+.dialog-pane .button-bar .container .button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.dialog-pane .button-bar .container .button:hover {
+    -fx-background-color: #334155;
+}
+.dialog-pane .button-bar .container .button:pressed {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #7C3AED;
+}
+.dialog-pane .button-bar .container .button:default {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+.dialog-pane .button-bar .container .button:default:hover {
+    -fx-background-color: #6D28D9;
+}
+.dialog-pane .button-bar .container .button:default:pressed {
+    -fx-background-color: #5B21B6;
+}
+.dialog-pane .graphic-container .icon {
+    -fx-fill: #EF4444;
+}
+.dialog-pane .graphic-container .warning-icon {
+    -fx-fill: #F59E0B;
+}
+
+/* --- Для пустой области таблицы (если используется) --- */
+.password-table .virtual-flow {
+    -fx-background: #0F141A;
+}
+.password-table .virtual-flow .clipped-container .sheet {
+    -fx-background-color: #0F141A;
+}
+.password-table .corner {
+    -fx-background-color: #0F141A;
+}
+.password-table .placeholder {
+    -fx-background-color: #0F141A;
+    -fx-text-fill: #64748B;
+}
+
+/* --- Стили для ячеек таблицы --- */
+.password-table .table-cell {
+    -fx-background-color: #0F141A;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1px 0;
+    -fx-text-fill: #CBD5E1;
+    -fx-padding: 8px;
+}
+.password-table .table-cell:hover {
+    -fx-background-color: #1E293B;
+}
+.password-table .table-row-cell:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Стили для панелей (если используются) --- */
+.side-panel {
+    -fx-background-color: #0B0E13;
+    -fx-border-color: #1E293B;
+    -fx-border-width: 0 1px 0 0;
+}
+.side-panel-label {
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0 10px 0;
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-pref-width: 100%;
+}
+.nav-button:hover {
+    -fx-background-color: #1E293B;
+}
+.nav-button:pressed {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Центральная область --- */
+.content-area {
+    -fx-background-color: #0F141A;
+}
+
+/* --- Панель инструментов --- */
+.toolbar {
+    -fx-background-color: #0F141A;
+    -fx-padding: 5px;
+    -fx-border-color: #1E293B;
+    -fx-border-width: 0 0 1px 0;
+}
+
+/* --- Стили для заголовков столбцов таблицы --- */
+.table-view .column-header {
+    -fx-background-color: #1E293B; /* Тёмный фон заголовка */
+    -fx-text-fill: #CBD5E1;        /* Светлый текст */
+    -fx-font-weight: bold;
+    -fx-border-color: #334155;     /* Граница между заголовками */
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 12px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #CBD5E1;
+}
+
+/* --- Стили для кнопок в панели инструментов (ToolBar) --- */
+.tool-bar .button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.tool-bar .button:hover {
+    -fx-background-color: #334155;
+}
+.tool-bar .button:pressed {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для выпадающих списков в заголовках столбцов (если есть) --- */
+.table-view .column-header .show-hide-columns-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #CBD5E1;
+}
+.table-view .column-header .show-hide-columns-button:hover {
+    -fx-background-color: #334155;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #0B0E13;
+    -fx-border-color: transparent; /* Ключевое! */
+    -fx-padding: 8px 12px;
+}
+
+.dialog-pane .header-panel .header-text {
+    -fx-text-fill: #CBD5E1; /* Белый/светлый текст */
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* --- 2. Фон строк таблицы (Table Row Cell) --- */
+.password-table .table-row-cell {
+    -fx-background-color: #0F141A; /* Основной тёмный фон строки */
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1px 0;
+}
+
+.password-table .table-row-cell:hover {
+    -fx-background-color: #1E293B; /* Тёмнее при наведении */
+}
+
+.password-table .table-row-cell:selected {
+    -fx-background-color: #7C3AED; /* Цвет выделения */
+    -fx-text-fill: white;
+}
+
+/* --- 3. Кнопки внутри ячеек таблицы (например, "Пок...") --- */
+.password-table .table-cell .button {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px 8px;
+    -fx-cursor: hand;
+}
+
+.password-table .table-cell .button:hover {
+    -fx-background-color: #334155;
+}
+
+.password-table .table-cell .button:pressed {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для таблицы --- */
+.password-table {
+    -fx-background-color: #0F141A; /* Фон таблицы */
+    -fx-border-color: #334155;     /* Цвет внешней границы */
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+}
+
+/* --- Убираем все возможные рамки глобально для всех элементов в settingsRoot --- */
+#settingsRoot,
+#settingsRoot * {
+    -fx-focus-color: transparent !important;
+    -fx-faint-focus-color: transparent !important;
+    -fx-border-color: transparent !important;
+    -fx-border-width: 0 !important;
+}
+
+/* --- Убираем все возможные рамки для всего окна настроек --- */
+#settingsRoot {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* --- Убираем все возможные рамки для всех дочерних элементов --- */
+#settingsRoot * {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+/* --- Полное переопределение стилей для TitledPane --- */
+
+.settings-section {
+    /* Фон всей секции */
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
+
+    /* Критически важно: Убедитесь, что фон контента секции соответствует фону самой секции */
+    -fx-content-display: top;
+}
+
+/* Заголовок секции (кнопка разворачивания) */
+.settings-section .title {
+    /* Фон заголовка */
+    -fx-background-color: #1E293B;
+    /* Тонкая линия снизу */
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1px 0;
+    -fx-padding: 8px 12px;
+    -fx-alignment: CENTER_LEFT;
+    /* Цвет текста заголовка */
+    -fx-text-fill: #CBD5E1;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    /* Шрифт */
+}
+
+/* Текст внутри заголовка */
+.settings-section .title .label {
+    /* Явно задаем цвет текста */
+    -fx-text-fill: #CBD5E1 !important;
+    -fx-font-size: 16px !important;
+    -fx-font-weight: bold !important;
+}
+
+/* Стрелка (иконка разворачивания) */
+.settings-section .arrow {
+    -fx-background-color: #CBD5E1; /* Цвет стрелки */
+    -fx-shape: "M 0 0 L 6 6 L 12 0 Z";
+}
+
+/* При раскрытии секции */
+.settings-section:expanded .title {
+    -fx-background-color: #1E293B;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1px 0;
+}
+
+/* Контент внутри секции */
+.settings-section .content {
+    -fx-background-color: #1E293B;
+    -fx-border-color: transparent;
+    -fx-padding: 10px;
+}
+
+/* Для ScrollPane внутри TitledPane (если есть) */
+.settings-section .scroll-pane,
+.settings-section .scroll-pane .viewport {
+    -fx-background-color: #1E293B;
+}
+
+/* Убедитесь, что все дочерние элементы в content имеют правильный фон */
+.settings-section .content > * {
+    -fx-background-color: #1E293B;
+}
+
+/* --- Стили для ComboBox внутри TitledPane --- */
+.settings-section .combo-box {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 13px;
+}
+
+.settings-section .combo-box .arrow-button {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+}
+
+.settings-section .combo-box .arrow {
+    -fx-background-color: #CBD5E1;
+}
+
+.settings-section .combo-box .list-cell {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+}
+
+.settings-section .combo-box .list-cell:hover {
+    -fx-background-color: #334155;
+}
+
+.settings-section .combo-box .list-cell:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Стили для PasswordField внутри TitledPane --- */
+.settings-section .password-field {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-prompt-text-fill: #64748B;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+
+.settings-section .password-field:focused {
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для CheckBox внутри TitledPane --- */
+.settings-section .check-box {
+    -fx-background-color: #1E293B;
+    -fx-text-fill: #CBD5E1;
+    -fx-border-color: #334155;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 13px;
+    /* Цвет галочки */
+    -fx-mark-color: white;
+}
+
+.settings-section .check-box:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+    /* Цвет галочки при выборе */
+    -fx-mark-color: white;
+}

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="loginRoot" styleClass="dark-theme" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mrtigra.passwordmanger.LoginController">
+
+    <!-- Верхняя кастомная панель -->
+    <top>
+        <HBox styleClass="custom-title-bar" prefHeight="30">
+            <Label text="Менеджер паролей - Вход" styleClass="title-label" />
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- Кнопка свернуть -->
+            <Button fx:id="btnMinimizeLogin" styleClass="title-button" text="_" onAction="#minimizeLoginWindow" />
+            <!-- Кнопка развернуть/восстановить -->
+            <Button fx:id="btnMaximizeLogin" styleClass="title-button" text="□" onAction="#maximizeLoginWindow" />
+            <!-- Кнопка закрыть -->
+            <Button fx:id="btnCloseLogin" styleClass="title-button" text="✕" onAction="#closeLoginWindow" />
+        </HBox>
+    </top>
+
+    <!-- Основное содержимое по центру -->
+    <!-- Основное содержимое по центру -->
+    <!-- Основное содержимое по центру -->
+    <center>
+        <VBox alignment="CENTER">
+            <GridPane hgap="15.0" vgap="10.0" styleClass="login-grid"
+                      alignment="CENTER"
+                      prefWidth="350" maxWidth="350" minWidth="350">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="NEVER" maxWidth="350.0" minWidth="10.0" prefWidth="350.0" />
+                </columnConstraints>
+                <rowConstraints>
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                    <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                </rowConstraints>
+                <children>
+                    <!-- Метка Логин -->
+                    <Label text="Логин:" styleClass="label" GridPane.rowIndex="0" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                    <!-- Поле ввода логина -->
+                    <TextField fx:id="loginField" styleClass="text-field" GridPane.rowIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                    <!-- Метка Пароль -->
+                    <Label text="Пароль:" styleClass="label" GridPane.rowIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                    <!-- Поле ввода пароля -->
+                    <PasswordField fx:id="passwordField" styleClass="password-field" GridPane.rowIndex="3" GridPane.halignment="CENTER" GridPane.valignment="CENTER" />
+                    <!-- Кнопка Войти -->
+                    <Button fx:id="loginButton" mnemonicParsing="false" onAction="#handleLogin" text="Войти" styleClass="button, login-btn"
+                            GridPane.rowIndex="4" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="5.0" top="5.0" />
+                        </GridPane.margin>
+                    </Button>
+
+                    <!-- Кнопка Зарегистрироваться -->
+                    <Button fx:id="registerButton" mnemonicParsing="false" onAction="#handleRegister" text="Зарегистрироваться" styleClass="button, register-btn"
+                            GridPane.rowIndex="5" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets bottom="5.0" top="5.0" />
+                        </GridPane.margin>
+                    </Button>
+
+                    <!-- Сообщение -->
+                    <Label fx:id="messageLabel" text="" textFill="RED" styleClass="message-label"
+                           GridPane.rowIndex="6" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+                        <GridPane.margin>
+                            <Insets top="5.0" />
+                        </GridPane.margin>
+                    </Label>
+                </children>
+                <padding>
+                    <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                </padding>
+            </GridPane>
+        </VBox>
+    </center>
+
+</BorderPane>

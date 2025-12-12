@@ -1,0 +1,360 @@
+/* --- Глобальный стиль --- */
+.root {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1E293B;
+    -fx-font-family: "Sangyo", "Inter", "Segoe UI", "sans-serif";
+    -fx-font-size: 14px;
+}
+
+/* --- Стили для Label --- */
+.label {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 14px;
+}
+
+/* --- Кастомный заголовок окна --- */
+.custom-title-bar {
+    -fx-background-color: #F8FAFC;
+    -fx-padding: 0 5px;
+    -fx-alignment: CENTER_LEFT;
+}
+.title-label {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 10px;
+}
+
+/* --- Минималистичные кнопки-иконки в заголовке (круглые) --- */
+.title-button {
+    -fx-background-color: transparent !important;
+    -fx-border-color: transparent !important;
+    -fx-text-fill: #6D28D9 !important;
+    -fx-font-family: "Sangyo", "Inter", sans-serif !important;
+    -fx-font-size: 16px !important;
+    -fx-font-weight: bold !important;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+    -fx-pref-width: 60px;
+    -fx-pref-height: 30px;
+    -fx-background-radius: 15px;
+    -fx-alignment: CENTER;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: null;
+}
+.title-button:hover {
+    -fx-text-fill: #7C3AED;
+}
+.title-button:pressed {
+    -fx-text-fill: #5B21B6;
+}
+
+/* --- Стили для TextField и PasswordField --- */
+.text-field, .password-field {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-prompt-text-fill: #94A3B8;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+}
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для TextArea --- */
+.text-area {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-prompt-text-fill: #94A3B8;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+.text-area:focused {
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для Button --- */
+.button {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.button:hover {
+    -fx-background-color: #CBD5E1;
+}
+.button:pressed {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Специфические стили для кнопок --- */
+.action-btn {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 12px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.action-btn:hover {
+    -fx-background-color: #CBD5E1;
+}
+.action-btn:pressed {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #7C3AED;
+}
+
+/* --- Стили для CheckBox --- */
+.check-box {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 13px;
+}
+.check-box:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Стили для ToggleSwitch --- */
+.toggle-switch {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 2px;
+    -fx-cursor: hand;
+}
+.toggle-switch .toggle-thumb {
+    -fx-background-color: #1E293B;
+    -fx-background-radius: 10px;
+    -fx-padding: 4px;
+}
+.toggle-switch:selected {
+    -fx-background-color: #7C3AED;
+}
+.toggle-switch:selected .toggle-thumb {
+    -fx-background-color: white;
+    -fx-translate-x: 20px;
+}
+
+/* --- Стили для ComboBox --- */
+.combo-box {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 5px 10px;
+    -fx-font-size: 13px;
+}
+.combo-box .arrow-button {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 4px;
+}
+.combo-box .arrow {
+    -fx-background-color: #1E293B;
+}
+.combo-box .list-cell {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+}
+.combo-box .list-cell:hover {
+    -fx-background-color: #CBD5E1;
+}
+.combo-box .list-cell:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Стили для Slider --- */
+.slider .track {
+    -fx-background-color: #CBD5E1;
+    -fx-background-radius: 4px;
+}
+.slider .thumb {
+    -fx-background-color: #7C3AED;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 14px;
+    -fx-pref-height: 14px;
+}
+.slider .fill {
+    -fx-background-color: #7C3AED;
+    -fx-background-radius: 4px;
+}
+.slider .tick-label {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 12px;
+}
+
+/* --- Стили для HBox с кнопками (dialog-buttons) --- */
+.dialog-buttons {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 10px;
+}
+
+/* --- Стили для сообщений об ошибках --- */
+.message-label {
+    -fx-text-fill: #DC2626;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+/* --- Глобальные стили для Alert --- */
+.dialog-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #1E293B;
+}
+.dialog-pane .header-panel .header-text {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.dialog-pane .content.label {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 14px;
+}
+.dialog-pane .button-bar .container .button {
+    -fx-background-color: #F8FAFC;
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 14px;
+    -fx-font-weight: 500;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-pref-width: -1;
+    -fx-max-width: Infinity;
+}
+.dialog-pane .button-bar .container .button:hover {
+    -fx-background-color: #CBD5E1;
+}
+.dialog-pane .button-bar .container .button:pressed {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #7C3AED;
+}
+.dialog-pane .button-bar .container .button:default {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+.dialog-pane .button-bar .container .button:default:hover {
+    -fx-background-color: #6D28D9;
+}
+.dialog-pane .button-bar .container .button:default:pressed {
+    -fx-background-color: #5B21B6;
+}
+.dialog-pane .graphic-container .icon {
+    -fx-fill: #DC2626;
+}
+.dialog-pane .graphic-container .warning-icon {
+    -fx-fill: #F59E0B;
+}
+
+/* --- Для пустой области таблицы --- */
+.password-table .virtual-flow {
+    -fx-background: #FFFFFF;
+}
+.password-table .virtual-flow .clipped-container .sheet {
+    -fx-background-color: #FFFFFF;
+}
+.password-table .corner {
+    -fx-background-color: #FFFFFF;
+}
+.password-table .placeholder {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #94A3B8;
+}
+
+/* --- Стили для ячеек таблицы --- */
+.password-table .table-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 0 0 1px 0;
+    -fx-text-fill: #1E293B;
+    -fx-padding: 8px;
+}
+.password-table .table-cell:hover {
+    -fx-background-color: #F8FAFC;
+}
+.password-table .table-row-cell:selected {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Стили для панелей --- */
+.side-panel {
+    -fx-background-color: #F8FAFC;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 0 1px 0 0;
+}
+.side-panel-label {
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 5px 0 10px 0;
+}
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1E293B;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8px 10px;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-pref-width: 100%;
+}
+.nav-button:hover {
+    -fx-background-color: #F8FAFC;
+}
+.nav-button:pressed {
+    -fx-background-color: #7C3AED;
+    -fx-text-fill: white;
+}
+
+/* --- Центральная область --- */
+.content-area {
+    -fx-background-color: #FFFFFF;
+}
+
+/* --- Панель инструментов --- */
+.toolbar {
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 5px;
+    -fx-border-color: #CBD5E1;
+    -fx-border-width: 0 0 1px 0;
+}
