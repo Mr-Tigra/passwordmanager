@@ -15,9 +15,9 @@ import java.io.IOException;
 import java.util.Base64;
 
 /**
- * Controller for the login and registration screen.
- * Handles user input for login and registration, including password verification
- * and master key derivation/encryption. It also manages the transition to the main application window.
+ * Контроллер для экрана входа и регистрации.
+ * Обрабатывает пользовательский ввод для входа и регистрации, включая проверку пароля
+ * и вывод/шифрование мастер-ключа. Также управляет переходом к главному окну приложения.
  */
 public class LoginController {
     private static final Logger logger = LogManager.getLogger(LoginController.class);
@@ -33,7 +33,7 @@ public class LoginController {
     private User currentUser;
 
     /**
-     * Initializes the controller by creating a new instance of UserService.
+     * Инициализирует контроллер, создавая новый экземпляр UserService.
      */
     @FXML
     public void initialize() {
@@ -41,68 +41,67 @@ public class LoginController {
     }
 
     /**
-     * Handles the login button click.
-     * Authenticates the user based on the provided login and password.
-     * If successful, opens the main application window.
+     * Обрабатывает нажатие кнопки входа.
+     * Аутентифицирует пользователя на основе предоставленного логина и пароля.
+     * При успешном входе открывает главное окно приложения.
      */
     @FXML
     private void handleLogin() {
         String login = loginField.getText();
         String password = passwordField.getText();
-        logger.info("Login attempt for user: {}", login);
+        logger.info("Попытка входа для пользователя: {}", login);
 
         if (login.isEmpty() || password.isEmpty()) {
-            showMessage("Please enter login and password.");
+            showMessage("Пожалуйста, введите логин и пароль.");
             return;
         }
 
         try {
             currentUser = userService.authenticateUser(login, password);
             if (currentUser != null) {
-                showMessage("Login successful!");
+                showMessage("Вход выполнен успешно!");
                 openMainWindow(password);
                 try {
                     StorageService.saveGlobalDefaultTheme(currentUser.getTheme());
                 } catch (IOException e) {
-                    logger.warn("Could not save global theme: {}", e.getMessage());
+                    logger.warn("Не удалось сохранить глобальную тему: {}", e.getMessage());
                 }
             } else {
-                showMessage("Invalid login or password.");
+                showMessage("Неверный логин или пароль.");
             }
         } catch (UserNotFoundException e) {
-            showMessage("No user found. Please register first.");
+            showMessage("Пользователь не найден. Пожалуйста, зарегистрируйтесь сначала.");
         } catch (IOException e) {
-            logger.error("IO error during login", e);
-            showMessage("Error loading user data.");
+            logger.error("Ошибка ввода-вывода во время входа", e);
+            showMessage("Ошибка загрузки пользовательских данных.");
         } catch (Exception e) {
-            logger.error("Unexpected error", e);
-            showMessage("An unexpected error occurred.");
+            logger.error("Неожиданная ошибка", e);
+            showMessage("Произошла неожиданная ошибка.");
         }
     }
 
     /**
-     * Handles the register button click.
-     * Registers a new user with the provided login and password.
-     * Generates a master key, encrypts it with the password, and saves the user data.
+     * Обрабатывает нажатие кнопки регистрации.
+     * Регистрирует нового пользователя с указанным логином и паролем.
+     * Генерирует мастер-ключ, шифрует его паролем и сохраняет пользовательские данные.
      */
     @FXML
     private void handleRegister() {
         String login = loginField.getText();
         String password = passwordField.getText();
-        logger.info("Registration attempt for user: {}", login);
+        logger.info("Попытка регистрации для пользователя: {}", login);
 
         if (login.isEmpty() || password.isEmpty()) {
-            showMessage("Please enter login and password.");
+            showMessage("Пожалуйста, введите логин и пароль.");
             return;
         }
 
         try {
             if (userService.doesUserExist()) {
-                showMessage("A user is already registered.");
+                showMessage("Пользователь уже зарегистрирован.");
                 return;
             }
-            // Registration - generate master key
-            byte[] salt = UserService.generateSalt(); // or use UserService.generateSalt()
+            byte[] salt = UserService.generateSalt();
             byte[] masterKey = CryptoService.generateMasterKey();
             String encryptedMasterKey = CryptoService.encryptMasterKey(masterKey, password, salt);
             currentUser = new User(
@@ -110,43 +109,38 @@ public class LoginController {
                     Base64.getEncoder().encodeToString(UserService.pbkdf2(password.toCharArray(), salt)),
                     Base64.getEncoder().encodeToString(salt),
                     "AES",
-                    "HandSansUI", // Default font on registration
+                    "HandSansUI",
                     "dark",
-                    encryptedMasterKey // ← new field
+                    encryptedMasterKey
             );
             userService.saveUser(currentUser);
-            StorageService.saveEntries(new java.util.ArrayList<>(), masterKey); // initialize empty file
-            showMessage("Registration successful!");
+            StorageService.saveEntries(new java.util.ArrayList<>(), masterKey);
+            showMessage("Регистрация прошла успешно!");
         } catch (Exception e) {
-            logger.error("Registration failed", e);
-            showMessage("Error during registration.");
+            logger.error("Регистрация не удалась", e);
+            showMessage("Ошибка во время регистрации.");
         }
     }
 
     /**
-     * Opens the main application window after successful login.
-     * Decrypts the user's master key using the provided master password.
-     * Applies the user's theme and font settings to the main window.
+     * Открывает главное окно приложения после успешного входа.
+     * Расшифровывает мастер-ключ пользователя с помощью предоставленного мастер-пароля.
+     * Применяет настройки темы и шрифта пользователя к главному окну.
      *
-     * @param masterPassword The master password used to decrypt the master key.
+     * @param masterPassword Мастер-пароль, используемый для расшифровки мастер-ключа.
      */
     private void openMainWindow(String masterPassword) {
         try {
             Stage loginStage = (Stage) loginButton.getScene().getWindow();
             loginStage.close();
-
             byte[] salt = Base64.getDecoder().decode(currentUser.getSalt());
             byte[] masterKey = CryptoService.decryptMasterKey(currentUser.getEncryptedMasterKey(), masterPassword, salt);
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
             Parent root = loader.load();
             MainController mainController = loader.getController();
             mainController.setUserData(currentUser, masterKey);
-
             Stage mainStage = new Stage();
             mainStage.setScene(new Scene(root));
-
-            // Apply theme and font to the main window on login
             String userTheme = currentUser.getTheme();
             String userFontFamily = currentUser.getFontFamily();
             String themePath = MainController.THEMES_MAP.get(userTheme);
@@ -154,24 +148,22 @@ public class LoginController {
                 mainStage.getScene().getStylesheets().add(getClass().getResource(themePath).toExternalForm());
             }
             if (userFontFamily != null) {
-                // Apply font to the root element of the scene
                 mainStage.getScene().getRoot().setStyle("-fx-font-family: \"" + userFontFamily + "\", \"Inter\", sans-serif;");
             }
-
             mainStage.setTitle("Password Manager");
             mainStage.initStyle(StageStyle.UNDECORATED);
             WindowUtils.makeDraggable(mainStage, root);
             mainStage.show();
         } catch (Exception e) {
-            logger.error("Failed to open main window", e);
-            showMessage("Failed to open main window.");
+            logger.error("Не удалось открыть главное окно", e);
+            showMessage("Не удалось открыть главное окно.");
         }
     }
 
     /**
-     * Updates the message label with the provided text.
+     * Обновляет метку сообщения с указанным текстом.
      *
-     * @param message The message to display.
+     * @param message Сообщение для отображения.
      */
     private void showMessage(String message) {
         messageLabel.setText(message);

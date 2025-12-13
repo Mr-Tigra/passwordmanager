@@ -8,8 +8,8 @@ import org.apache.logging.log4j.Logger;
 import java.io.*;
 
 /**
- * Service class responsible for storing and loading the User object to/from the file system.
- * This class handles only the I/O operations, not the business logic of user creation or password verification.
+ * Класс сервиса, отвечающий за хранение и загрузку объекта User в/из файловой системы.
+ * Этот класс обрабатывает только операции ввода-вывода, а не бизнес-логику создания пользователя или проверки пароля.
  */
 public class UserStorageService {
 
@@ -19,51 +19,47 @@ public class UserStorageService {
     private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     /**
-     * Saves a user object to the file system.
+     * Сохраняет объект пользователя в файловую систему.
      *
-     * @param user The User object to save.
-     * @throws IOException if there's an issue writing the file.
+     * @param user Объект User для сохранения.
+     * @throws IOException если возникает проблема с записью файла.
      */
     public static void saveUser(User user) throws IOException {
         try (FileWriter writer = new FileWriter(USER_FILE_PATH)) {
             gson.toJson(user, writer);
-            logger.info("User data saved to {}", USER_FILE_PATH);
+            logger.info("Пользовательские данные сохранены в {}", USER_FILE_PATH);
         }
     }
 
     /**
-     * Loads a user object from the file system.
-     * Returns null if the file does not exist.
+     * Загружает объект пользователя из файловой системы.
+     * Возвращает null, если файл не существует.
      *
-     * @return The loaded User object, or null if the file doesn't exist or is inaccessible.
-     * @throws IOException if there's an issue reading the file (other than it not existing).
+     * @return Загруженный объект User или null, если файл не существует или недоступен.
+     * @throws IOException если возникает проблема с чтением файла (кроме его отсутствия).
      */
-    // Метод loadUser теперь выбрасывает IOException
-    public static User loadUser() throws IOException { // <-- IOException, а не FileNotFoundException
+    public static User loadUser() throws IOException {
         File userFile = new File(USER_FILE_PATH);
         if (!userFile.exists()) {
-            logger.info("User data file {} does not exist.", USER_FILE_PATH);
-            return null; // Возвращаем null, если файл не существует
+            logger.info("Файл данных пользователя {} не существует.", USER_FILE_PATH);
+            return null;
         }
-        // Попробуем прочитать файл
         try (FileReader reader = new FileReader(userFile)) {
             User user = gson.fromJson(reader, User.class);
-            logger.info("User data loaded from {}", USER_FILE_PATH);
+            logger.info("Пользовательские данные загружены из {}", USER_FILE_PATH);
             return user;
-        } catch (FileNotFoundException e) { // <-- Перехватываем конкретный FileNotFoundException
-            // Файл существовал, но исчез между .exists() и new FileReader()
-            // Или другие проблемы с доступом
-            logger.error("User data file {} disappeared or is inaccessible: {}", USER_FILE_PATH, e.getMessage());
-            throw new IOException("User data file is inaccessible.", e); // Преобразуем в IOException
+        } catch (FileNotFoundException e) {
+            logger.error("Файл данных пользователя {} исчез или недоступен: {}", USER_FILE_PATH, e.getMessage());
+            throw new IOException("Файл данных пользователя недоступен.", e);
         }
     }
 
     /**
-     * Updates the user's settings (like font family, etc.) without changing the password.
-     * This is a convenience method that simply saves the user object.
+     * Обновляет настройки пользователя (например, семейство шрифтов и т.д.) без изменения пароля.
+     * Это удобный метод, который просто сохраняет объект пользователя.
      *
-     * @param user The user with updated settings.
-     * @throws IOException if there's an issue saving the user data.
+     * @param user Пользователь с обновленными настройками.
+     * @throws IOException если возникает проблема с сохранением пользовательских данных.
      */
     public void updateUserSettings(User user) throws IOException {
         saveUser(user);

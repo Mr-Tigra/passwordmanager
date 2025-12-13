@@ -30,7 +30,6 @@
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                <!-- Строка 5 (Примечания) — должна растягиваться по вертикали -->
                 <RowConstraints minHeight="60.0" prefHeight="100.0" vgrow="ALWAYS" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
@@ -56,7 +55,6 @@
                 <TextField fx:id="keyField" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="7" />
                 <TextField fx:id="saltField" styleClass="text-field" GridPane.columnIndex="1" GridPane.rowIndex="8" />
                 <CheckBox fx:id="plainTextCheckBox" text="Сохранить в открытом виде" styleClass="check-box" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                <!-- Новые элементы для генерации пароля -->
                 <Label fx:id="passwordLengthLabel" text="Длина пароля: 12" styleClass="label" GridPane.columnIndex="1" GridPane.rowIndex="10" />
                 <Slider fx:id="passwordLengthSlider" min="12" max="32" value="12" blockIncrement="1" majorTickUnit="5" minorTickCount="0" snapToPixel="true" showTickMarks="true" showTickLabels="true" styleClass="slider" GridPane.columnIndex="1" GridPane.rowIndex="11" />
             </children>

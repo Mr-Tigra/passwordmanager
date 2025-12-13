@@ -17,10 +17,10 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Controller for the entry creation/editing dialog.
- * Handles user input for creating or modifying a password entry,
- * including title, username, password, URL, notes, and encryption settings.
- * It also manages password generation and UI updates based on the selected encryption type.
+ * Контроллер для диалогового окна создания/редактирования записи.
+ * Обрабатывает пользовательский ввод для создания или изменения записи пароля,
+ * включая заголовок, имя пользователя, пароль, URL, заметки и настройки шифрования.
+ * Также управляет генерацией паролей и обновлением интерфейса в зависимости от выбранного типа шифрования.
  */
 public class EntryController {
     private static final Logger logger = LogManager.getLogger(EntryController.class);
@@ -50,101 +50,98 @@ public class EntryController {
     @FXML
     private Button cancelButton;
 
-    // --- New FXML elements for password generation ---
+    // --- Новые элементы FXML для генерации пароля ---
     @FXML
     private Slider passwordLengthSlider;
     @FXML
     private Label passwordLengthLabel;
 
-    // --- References to other components ---
+    // --- Ссылки на другие компоненты ---
     private MainController mainController;
     private User currentUser;
     private PasswordEntry entryToEdit;
-    private byte[] masterKey; // 🔑 Field to store the master key for encryption/decryption
+    private byte[] masterKey; // Поле для хранения мастер-ключа для шифрования/расшифровки
 
     /**
-     * Initializes the controller. Sets up the encryption type combo box,
-     * adds listeners for UI updates, and configures the password generator slider.
+     * Инициализирует контроллер. Настраивает комбобокс типа шифрования,
+     * добавляет слушатели для обновления интерфейса и настраивает ползунок генератора паролей.
      */
     public void initialize() {
-        // Populate the encryption type combo box
+        // Заполнить комбобокс типов шифрования
         encryptionTypeCombo.getItems().addAll(
                 "BASE64", "MD5", "SHA1", "SHA256", "FEISTEL",
                 "WITH_SALT", "MD5_WITH_SALT", "SHA1_WITH_SALT", "SHA256_WITH_SALT", "PLAIN_TEXT"
         );
-        encryptionTypeCombo.getSelectionModel().selectFirst(); // Select the first option by default
-        // Add a listener to update key/salt field visibility based on selection
+        encryptionTypeCombo.getSelectionModel().selectFirst(); // Выбрать первый вариант по умолчанию
+        // Добавить слушатель для обновления видимости полей ключа/соли в зависимости от выбора
         encryptionTypeCombo.setOnAction(event -> updateKeySaltVisibility());
 
-        // Initialize the password length slider
+        // Инициализировать ползунок длины пароля
         passwordLengthSlider.setMin(12);
         passwordLengthSlider.setMax(32);
-        passwordLengthSlider.setValue(12); // Default value
-        passwordLengthSlider.setBlockIncrement(1); // Step size
+        passwordLengthSlider.setValue(12); // Значение по умолчанию
+        passwordLengthSlider.setBlockIncrement(1); // Размер шага
         passwordLengthSlider.setMajorTickUnit(5);
         passwordLengthSlider.setMinorTickCount(0);
         passwordLengthSlider.setSnapToPixel(true);
         passwordLengthSlider.setShowTickMarks(true);
         passwordLengthSlider.setShowTickLabels(true);
-        // Add listener to update the label when the slider value changes
+        // Добавить слушатель для обновления метки при изменении значения ползунка
         passwordLengthSlider.valueProperty().addListener((obs, oldVal, newVal) -> {
             passwordLengthLabel.setText("Длина пароля: " + newVal.intValue());
         });
         passwordLengthLabel.setText("Длина пароля: " + (int) passwordLengthSlider.getValue());
 
-        // Generate random key and salt (for compatibility, though not used for encryption here)
+        // Сгенерировать случайный ключ и соль (для совместимости, хотя не используются для шифрования здесь)
         generateRandomKey();
         generateRandomSalt();
     }
 
     /**
-     * Sets the reference to the main controller.
+     * Устанавливает ссылку на главный контроллер.
      *
-     * @param controller The main controller instance.
+     * @param controller Экземпляр главного контроллера.
      */
     public void setMainController(MainController controller) {
         this.mainController = controller;
     }
 
     /**
-     * Sets the current user data.
+     * Устанавливает данные текущего пользователя.
      *
-     * @param user The current user.
+     * @param user Текущий пользователь.
      */
     public void setUserData(User user) {
         this.currentUser = user;
     }
 
     /**
-     * Sets the data for the entry being edited or prepared for creation.
-     * This method also requires the master key for encrypting the password before saving.
+     * Устанавливает данные для записи, которую редактируют или готовят для создания.
+     * Этот метод также требует мастер-ключ для шифрования пароля перед сохранением.
      *
-     * @param entry     The existing entry to edit, or null for a new entry.
-     * @param masterKey The master key used for encrypting the password.
+     * @param entry     Существующая запись для редактирования или null для новой записи.
+     * @param masterKey Мастер-ключ, используемый для шифрования пароля.
      */
     public void setEntryData(PasswordEntry entry, byte[] masterKey) {
         this.entryToEdit = entry;
         this.masterKey = masterKey;
         if (entry != null) {
-            // Populate fields with data from the existing entry
+            // Заполнить поля данными из существующей записи
             titleField.setText(entry.getTitle());
             usernameField.setText(entry.getUsername());
             urlField.setText(entry.getUrl());
             notesArea.setText(entry.getNotes());
-            // Set the encryption type in the ComboBox
+            // Установить тип шифрования в ComboBox
             encryptionTypeCombo.getSelectionModel().select(entry.getEncryptionType());
             keyField.setText(entry.getKey());
             saltField.setText(entry.getSalt());
             plainTextCheckBox.setSelected(entry.isPlainText());
-            // 👇 Delayed call to ensure UI is initialized before updating visibility
             javafx.application.Platform.runLater(() -> {
-                updateKeySaltVisibility(); // <-- Synchronize field visibility
+                updateKeySaltVisibility();
             });
         } else {
-            // For a new entry - do not populate fields, generate random key and salt
             generateRandomKey();
             generateRandomSalt();
-            // Optionally set a default encryption type
             encryptionTypeCombo.getSelectionModel().select("BASE64");
             javafx.application.Platform.runLater(() -> {
                 updateKeySaltVisibility();
@@ -170,7 +167,7 @@ public class EntryController {
         WindowUtils.close(stage, currentUser);
     }
 
-    // --- Button handlers ---
+    // --- Обработчики кнопок ---
     @FXML
     private void handleSave() {
         String title = titleField.getText();
@@ -183,28 +180,24 @@ public class EntryController {
         String salt = saltField.getText();
         boolean isPlainText = plainTextCheckBox.isSelected();
         if (title.isEmpty() || username.isEmpty()) {
-            // Apply style to the alert - get theme and font from currentUser
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Error", "Validation", "Title and Username are required.", Alert.AlertType.WARNING, themePath, fontFamily);
+            WindowUtils.showAlert("Error", "Validation", "Заголовок и имя пользователя обязательны.", Alert.AlertType.WARNING, themePath, fontFamily);
             return;
         }
-        // Password is required unless the type is PLAIN_TEXT
         if (password.isEmpty() && !"PLAIN_TEXT".equals(encryptionType)) {
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Error", "Validation", "Password is required.", Alert.AlertType.WARNING, themePath, fontFamily);
+            WindowUtils.showAlert("Error", "Validation", "Пароль обязателен.", Alert.AlertType.WARNING, themePath, fontFamily);
             return;
         }
 
         try {
-            // Encrypt the password using the selected method
             String processedPassword = EncryptionService.encrypt(password, encryptionType, key, salt, isPlainText);
             PasswordEntry entry;
             if (entryToEdit != null) {
-                // Editing an existing entry
                 entryToEdit.setTitle(title);
                 entryToEdit.setUsername(username);
                 entryToEdit.setEncryptedPassword(processedPassword);
@@ -216,12 +209,10 @@ public class EntryController {
                 entryToEdit.setPlainText(isPlainText);
                 entry = entryToEdit;
             } else {
-                // Creating a new entry
                 String id = java.util.UUID.randomUUID().toString();
                 entry = new PasswordEntry(id, title, username, processedPassword, url, notes, encryptionType, key, salt, isPlainText);
             }
 
-            // Get the current list and update it
             List<PasswordEntry> entries = new ArrayList<>(mainController.getPasswordEntries());
             if (entryToEdit != null) {
                 for (int i = 0; i < entries.size(); i++) {
@@ -234,17 +225,16 @@ public class EntryController {
                 entries.add(entry);
             }
 
-            // Save the entries list using the master key
             mainController.saveEntries(entries);
             Stage stage = (Stage) saveButton.getScene().getWindow();
             stage.close();
             mainController.refreshTable();
         } catch (Exception e) {
-            logger.error("Save failed", e);
+            logger.error("Сохранение не удалось", e);
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Error", "Save Failed", e.getMessage(), Alert.AlertType.ERROR, themePath, fontFamily);
+            WindowUtils.showAlert("Error", "Сохранение не удалось", e.getMessage(), Alert.AlertType.ERROR, themePath, fontFamily);
         }
     }
 
@@ -254,7 +244,6 @@ public class EntryController {
         stage.close();
     }
 
-    // --- New handler for password generation ---
     @FXML
     private void generatePassword() {
         int length = (int) passwordLengthSlider.getValue();
@@ -266,10 +255,10 @@ public class EntryController {
             password.append(characters.charAt(index));
         }
         passwordField.setText(password.toString());
-        logger.info("Generated a new password with length: {}.", length);
+        logger.info("Сгенерирован новый пароль длиной: {}.", length);
     }
 
-    // --- Helper methods ---
+    // --- Вспомогательные методы ---
     private String generateId() {
         return java.util.UUID.randomUUID().toString();
     }
@@ -286,17 +275,17 @@ public class EntryController {
         saltField.setText(Base64.getEncoder().encodeToString(saltBytes));
     }
 
-    // Method to update the visibility of Key/Salt fields - now conditional
+    // Метод для обновления видимости полей Ключ/Соль - теперь условный
     @FXML
     private void updateKeySaltVisibility() {
         String selectedType = encryptionTypeCombo.getSelectionModel().getSelectedItem();
         if (selectedType == null) return;
 
-        // Key is needed for FEISTEL
+        // Ключ нужен для FEISTEL
         boolean keyVisible = "FEISTEL".equals(selectedType);
-        // Salt is needed for all types containing "_WITH_SALT" OR equal to "WITH_SALT"
+        // Соль нужна для всех типов, содержащих "_WITH_SALT" ИЛИ равных "WITH_SALT"
         boolean saltVisible = selectedType.contains("_WITH_SALT") || "WITH_SALT".equals(selectedType);
-        // Slider is only needed for PLAIN_TEXT (though generation doesn't apply here directly)
+        // Ползунок нужен только для PLAIN_TEXT (хотя генерация здесь напрямую не применяется)
         boolean sliderVisible = "PLAIN_TEXT".equals(selectedType);
 
         keyField.setVisible(keyVisible);
@@ -308,26 +297,26 @@ public class EntryController {
         passwordLengthLabel.setVisible(sliderVisible);
         passwordLengthLabel.setManaged(sliderVisible);
 
-        // Check if the selected type is irreversible
+        // Проверить, является ли выбранный тип необратимым
         if (isIrreversibleType(selectedType)) {
-            // Show warning asynchronously to avoid blocking UI initialization
+            // Показать предупреждение асинхронно, чтобы не блокировать инициализацию интерфейса
             javafx.application.Platform.runLater(() -> {
                 boolean proceed = showIrreversibleWarning(selectedType);
                 if (!proceed) {
-                    // Revert selection to the previous type
+                    // Откатить выбор к предыдущему типу
                     String previousType = entryToEdit != null ? entryToEdit.getEncryptionType() : "BASE64";
                     encryptionTypeCombo.getSelectionModel().select(previousType);
-                    updateKeySaltVisibility(); // Recursively update UI
+                    updateKeySaltVisibility(); // Рекурсивно обновить интерфейс
                 }
             });
         }
     }
 
     /**
-     * Checks if the given encryption type is irreversible (e.g., hash functions).
+     * Проверяет, является ли данный тип шифрования необратимым (например, хеш-функции).
      *
-     * @param type The encryption type to check.
-     * @return True if the type is irreversible, false otherwise.
+     * @param type Тип шифрования для проверки.
+     * @return True, если тип необратим, иначе false.
      */
     private boolean isIrreversibleType(String type) {
         return type.equals("MD5") ||
@@ -337,10 +326,10 @@ public class EntryController {
     }
 
     /**
-     * Shows a warning dialog for irreversible encryption types.
+     * Показывает диалоговое предупреждение для необратимых типов шифрования.
      *
-     * @param encryptionType The type of encryption selected.
-     * @return True if the user chooses to proceed, false otherwise.
+     * @param encryptionType Тип шифрования, который выбран.
+     * @return True, если пользователь выбирает продолжить, иначе false.
      */
     private boolean showIrreversibleWarning(String encryptionType) {
         Dialog<ButtonType> dialog = new Dialog<>();
@@ -353,7 +342,6 @@ public class EntryController {
                         "Продолжить?"
         );
 
-        // --- Apply style ---
         String userTheme = (currentUser != null && currentUser.getTheme() != null) ? currentUser.getTheme() : "dark";
         String userFontFamily = (currentUser != null && currentUser.getFontFamily() != null) ? currentUser.getFontFamily() : null;
         String themePath = MainController.THEMES_MAP.get(userTheme);
@@ -366,7 +354,6 @@ public class EntryController {
         if (userFontFamily != null) {
             dialog.getDialogPane().setStyle("-fx-font-family: \"" + userFontFamily + "\", \"Inter\", sans-serif;");
         }
-        // --- End style ---
 
         ButtonType yesButton = new ButtonType("Да, понимаю риск", ButtonBar.ButtonData.OK_DONE);
         ButtonType noButton = new ButtonType("Нет, отмена", ButtonBar.ButtonData.CANCEL_CLOSE);

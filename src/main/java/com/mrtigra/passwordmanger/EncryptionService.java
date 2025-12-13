@@ -8,232 +8,217 @@ import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 
 /**
- * Provides various encryption, hashing, and encoding methods for passwords and data.
- * Includes reversible methods (like Base64, Feistel) and irreversible hash functions (like MD5, SHA-1, SHA-256),
- * both with and without salt.
+ * Предоставляет различные методы шифрования, хеширования и кодирования для паролей и данных.
+ * Включает обратимые методы (например, Base64, Feistel) и необратимые функции хеширования (например, MD5, SHA-1, SHA-256),
+ * как с солью, так и без нее.
  */
 public class EncryptionService {
 
     private static final Logger logger = LogManager.getLogger(EncryptionService.class);
-
-    // --- 1. Base64 ---
     /**
-     * Encodes a password string using Base64 encoding.
-     * This is a reversible encoding, not encryption.
+     * Кодирует строку пароля с использованием Base64 кодирования.
+     * Это обратимое кодирование, а не шифрование.
      *
-     * @param password The password string to encode.
-     * @return The Base64 encoded string.
+     * @param password Строка пароля для кодирования.
+     * @return Кодированная строка Base64.
      */
     public static String encryptBase64(String password) {
         return Base64.getEncoder().encodeToString(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     /**
-     * Decodes a Base64 encoded password string.
+     * Декодирует закодированную Base64 строку пароля.
      *
-     * @param encodedPassword The Base64 encoded string to decode.
-     * @return The decoded password string.
+     * @param encodedPassword Кодированная строка Base64 для декодирования.
+     * @return Декодированная строка пароля.
      */
     public static String decryptBase64(String encodedPassword) {
         return new String(Base64.getDecoder().decode(encodedPassword), java.nio.charset.StandardCharsets.UTF_8);
     }
 
-    // --- 2. MD5 ---
+
     /**
-     * Calculates the MD5 hash of a password string.
-     * MD5 is a one-way hash function, meaning it cannot be reversed to obtain the original password.
+     * Вычисляет MD5 хеш строки пароля.
+     * MD5 - односторонняя функция хеширования, то есть невозможно восстановить исходный пароль.
      *
-     * @param password The password string to hash.
-     * @return The MD5 hash as a hexadecimal string, or an empty string if the algorithm is unavailable.
+     * @param password Строка пароля для хеширования.
+     * @return MD5 хеш в виде шестнадцатеричной строки или пустая строка, если алгоритм недоступен.
      */
     public static String encryptMd5(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("MD5");
             byte[] hashBytes = md.digest(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            // Convert bytes to hexadecimal string
             StringBuilder sb = new StringBuilder();
             for (byte b : hashBytes) {
                 sb.append(String.format("%02x", b));
             }
             return sb.toString();
         } catch (NoSuchAlgorithmException e) {
-            logger.error("MD5 algorithm not available: {}", e.getMessage(), e);
+            logger.error("Алгоритм MD5 недоступен: {}", e.getMessage(), e);
             return "";
         }
     }
 
-    // --- 3. SHA-1 ---
     /**
-     * Calculates the SHA-1 hash of a password string.
-     * SHA-1 is a one-way hash function, meaning it cannot be reversed to obtain the original password.
+     * Вычисляет SHA-1 хеш строки пароля.
+     * SHA-1 - односторонняя функция хеширования, то есть невозможно восстановить исходный пароль.
      *
-     * @param password The password string to hash.
-     * @return The SHA-1 hash as a hexadecimal string, or an empty string if the algorithm is unavailable.
+     * @param password Строка пароля для хеширования.
+     * @return SHA-1 хеш в виде шестнадцатеричной строки или пустая строка, если алгоритм недоступен.
      */
     public static String encryptSha1(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-1");
             byte[] hashBytes = md.digest(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            // Convert bytes to hexadecimal string
             StringBuilder sb = new StringBuilder();
             for (byte b : hashBytes) {
                 sb.append(String.format("%02x", b));
             }
             return sb.toString();
         } catch (NoSuchAlgorithmException e) {
-            logger.error("SHA-1 algorithm not available: {}", e.getMessage(), e);
+            logger.error("Алгоритм SHA-1 недоступен: {}", e.getMessage(), e);
             return "";
         }
     }
 
-    // --- 4. SHA-256 ---
     /**
-     * Calculates the SHA-256 hash of a password string.
-     * SHA-256 is a one-way hash function, meaning it cannot be reversed to obtain the original password.
+     * Вычисляет SHA-256 хеш строки пароля.
+     * SHA-256 - односторонняя функция хеширования, то есть невозможно восстановить исходный пароль.
      *
-     * @param password The password string to hash.
-     * @return The SHA-256 hash as a hexadecimal string, or an empty string if the algorithm is unavailable.
+     * @param password Строка пароля для хеширования.
+     * @return SHA-256 хеш в виде шестнадцатеричной строки или пустая строка, если алгоритм недоступен.
      */
     public static String encryptSha256(String password) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
             byte[] hashBytes = md.digest(password.getBytes(java.nio.charset.StandardCharsets.UTF_8));
-            // Convert bytes to hexadecimal string
             StringBuilder sb = new StringBuilder();
             for (byte b : hashBytes) {
                 sb.append(String.format("%02x", b));
             }
             return sb.toString();
         } catch (NoSuchAlgorithmException e) {
-            logger.error("SHA-256 algorithm not available: {}", e.getMessage(), e);
+            logger.error("Алгоритм SHA-256 недоступен: {}", e.getMessage(), e);
             return "";
         }
     }
 
-    // --- 5. Feistel Cipher ---
     /**
-     * Encrypts a password string using a simple Feistel cipher.
-     * This is a reversible encryption method.
+     * Шифрует строку пароля с использованием простого шифра Фейстеля.
+     * Это обратимый метод шифрования.
      *
-     * @param password The password string to encrypt.
-     * @param key      The key used for encryption.
-     * @return The Base64 encoded encrypted string.
+     * @param password Строка пароля для шифрования.
+     * @param key      Ключ, используемый для шифрования.
+     * @return Закодированная строка Base64 зашифрованной строки.
      */
     public static String encryptFeistel(String password, String key) {
         byte[] data = password.getBytes(java.nio.charset.StandardCharsets.UTF_8);
         byte[] keyBytes = key.getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        byte[] encryptedData = feistelCipher(data, keyBytes, true); // true means encryption
+        byte[] encryptedData = feistelCipher(data, keyBytes, true);
         return Base64.getEncoder().encodeToString(encryptedData);
     }
 
     /**
-     * Decrypts a password string encrypted with the Feistel cipher.
-     * This is the reverse operation of {@link #encryptFeistel(String, String)}.
+     * Расшифровывает строку пароля, зашифрованную шифром Фейстеля.
+     * Это обратная операция {@link #encryptFeistel(String, String)}.
      *
-     * @param encryptedPassword The Base64 encoded encrypted password string.
-     * @param key               The key used for decryption.
-     * @return The decrypted password string.
+     * @param encryptedPassword Кодированная строка Base64 зашифрованной строки пароля.
+     * @param key               Ключ, используемый для расшифровки.
+     * @return Расшифрованная строка пароля.
      */
     public static String decryptFeistel(String encryptedPassword, String key) {
         byte[] data = Base64.getDecoder().decode(encryptedPassword);
         byte[] keyBytes = key.getBytes(java.nio.charset.StandardCharsets.UTF_8);
-        byte[] decryptedData = feistelCipher(data, keyBytes, false); // false means decryption
+        byte[] decryptedData = feistelCipher(data, keyBytes, false);
         String result = new String(decryptedData, java.nio.charset.StandardCharsets.UTF_8);
-
-        // Trim the last byte if it is 0 (added for padding in encryptFeistel)
         if (result.length() > 0 && result.charAt(result.length() - 1) == '\0') {
             result = result.substring(0, result.length() - 1);
         }
         return result;
     }
 
-    // --- 6. With Salt (Base64 + Salt) ---
     /**
-     * Encodes a password string with salt using Base64.
-     * The salt is appended to the password before encoding, making the result unique
-     * even for identical passwords. This is reversible.
+     * Кодирует строку пароля с солью с использованием Base64.
+     * Соль добавляется к паролю перед кодированием, делая результат уникальным
+     * даже для одинаковых паролей. Это обратимо.
      *
-     * @param password The original password string.
-     * @param salt     The salt string to append.
-     * @return The Base64 encoded string of the salted password.
+     * @param password Исходная строка пароля.
+     * @param salt     Строка соли для добавления.
+     * @return Кодированная строка Base64 строки пароля с солью.
      */
     public static String encryptWithSalt(String password, String salt) {
         String saltedPassword = password + salt;
-        // Use Base64 for reversibility
         return Base64.getEncoder().encodeToString(saltedPassword.getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     /**
-     * Decodes a password string that was encoded with salt using Base64.
-     * This is the reverse operation of {@link #encryptWithSalt(String, String)}.
+     * Декодирует строку пароля, которая была закодирована с солью с использованием Base64.
+     * Это обратная операция {@link #encryptWithSalt(String, String)}.
      *
-     * @param encryptedPassword The Base64 encoded salted password string.
-     * @param salt              The salt string that was appended.
-     * @return The original password string.
-     * @throws IllegalArgumentException if the salt is not found at the end of the decrypted string.
+     * @param encryptedPassword Кодированная строка Base64 строки пароля с солью.
+     * @param salt              Строка соли, которая была добавлена.
+     * @return Исходная строка пароля.
+     * @throws IllegalArgumentException если соль не найдена в конце расшифрованной строки.
      */
     public static String decryptWithSalt(String encryptedPassword, String salt) {
         String saltedPasswordDecoded = new String(Base64.getDecoder().decode(encryptedPassword), java.nio.charset.StandardCharsets.UTF_8);
-        // Assume salt was appended to the end
         if (saltedPasswordDecoded.endsWith(salt)) {
             return saltedPasswordDecoded.substring(0, saltedPasswordDecoded.length() - salt.length());
         } else {
-            throw new IllegalArgumentException("Salt not found in decrypted string.");
+            throw new IllegalArgumentException("Соль не найдена в расшифрованной строке.");
         }
     }
 
-    // --- 7. Hashes with Salt ---
     /**
-     * Calculates the MD5 hash of a password string concatenated with a salt.
-     * This is a one-way hash function, meaning it cannot be reversed to obtain the original password.
+     * Вычисляет MD5 хеш строки пароля, объединенной с солью.
+     * Это односторонняя функция хеширования, то есть невозможно восстановить исходный пароль.
      *
-     * @param password The password string.
-     * @param salt     The salt string to append before hashing.
-     * @return The MD5 hash of the salted password as a hexadecimal string.
+     * @param password Строка пароля.
+     * @param salt     Строка соли для добавления перед хешированием.
+     * @return MD5 хеш строки пароля с солью в виде шестнадцатеричной строки.
      */
     public static String encryptMd5WithSalt(String password, String salt) {
         return encryptMd5(password + salt);
     }
 
     /**
-     * Calculates the SHA-1 hash of a password string concatenated with a salt.
-     * This is a one-way hash function, meaning it cannot be reversed to obtain the original password.
+     * Вычисляет SHA-1 хеш строки пароля, объединенной с солью.
+     * Это односторонняя функция хеширования, то есть невозможно восстановить исходный пароль.
      *
-     * @param password The password string.
-     * @param salt     The salt string to append before hashing.
-     * @return The SHA-1 hash of the salted password as a hexadecimal string.
+     * @param password Строка пароля.
+     * @param salt     Строка соли для добавления перед хешированием.
+     * @return SHA-1 хеш строки пароля с солью в виде шестнадцатеричной строки.
      */
     public static String encryptSha1WithSalt(String password, String salt) {
         return encryptSha1(password + salt);
     }
 
     /**
-     * Calculates the SHA-256 hash of a password string concatenated with a salt.
-     * This is a one-way hash function, meaning it cannot be reversed to obtain the original password.
+     * Вычисляет SHA-256 хеш строки пароля, объединенной с солью.
+     * Это односторонняя функция хеширования, то есть невозможно восстановить исходный пароль.
      *
-     * @param password The password string.
-     * @param salt     The salt string to append before hashing.
-     * @return The SHA-256 hash of the salted password as a hexadecimal string.
+     * @param password Строка пароля.
+     * @param salt     Строка соли для добавления перед хешированием.
+     * @return SHA-256 хеш строки пароля с солью в виде шестнадцатеричной строки.
      */
     public static String encryptSha256WithSalt(String password, String salt) {
         return encryptSha256(password + salt);
     }
 
-    // --- Generic Methods for Algorithm Selection ---
     /**
-     * Encrypts a password string using the specified encryption type.
+     * Шифрует строку пароля с использованием указанного типа шифрования.
      *
-     * @param password         The password string to encrypt or process.
-     * @param encryptionType   The type of encryption/hashing to use (e.g., "BASE64", "MD5", "FEISTEL").
-     * @param key              The key to use (relevant for algorithms like "FEISTEL").
-     * @param salt             The salt to use (relevant for algorithms like "WITH_SALT", "MD5_WITH_SALT").
-     * @param isPlainText      If true, the password is returned as plain text without processing.
-     * @return The processed password string (encrypted, hashed, or plain text).
-     * @throws IllegalArgumentException if an unknown encryption type is provided.
+     * @param password         Строка пароля для шифрования или обработки.
+     * @param encryptionType   Тип шифрования/хеширования для использования (например, "BASE64", "MD5", "FEISTEL").
+     * @param key              Ключ для использования (актуально для алгоритмов типа "FEISTEL").
+     * @param salt             Соль для использования (актуально для алгоритмов типа "WITH_SALT", "MD5_WITH_SALT").
+     * @param isPlainText      Если true, пароль возвращается как обычный текст без обработки.
+     * @return Обработанная строка пароля (зашифрованная, хешированная или обычный текст).
+     * @throws IllegalArgumentException если предоставлен неизвестный тип шифрования.
      */
     public static String encrypt(String password, String encryptionType, String key, String salt, boolean isPlainText) {
         if (isPlainText) {
-            return password; // Store in plain text
+            return password;
         }
         switch (encryptionType) {
             case "BASE64":
@@ -254,28 +239,28 @@ public class EncryptionService {
                 return encryptSha1WithSalt(password, salt);
             case "SHA256_WITH_SALT":
                 return encryptSha256WithSalt(password, salt);
-            case "PLAIN_TEXT": // Added to handle new type
+            case "PLAIN_TEXT":
                 return password;
             default:
-                throw new IllegalArgumentException("Unknown encryption type: " + encryptionType);
+                throw new IllegalArgumentException("Неизвестный тип шифрования: " + encryptionType);
         }
     }
 
     /**
-     * Decrypts a password string based on the specified encryption type used during encryption.
-     * Note: Irreversible hash functions (MD5, SHA-1, SHA-256, *_WITH_SALT) return the original hash value.
+     * Расшифровывает строку пароля на основе указанного типа шифрования, использованного при шифровании.
+     * Примечание: Необратимые функции хеширования (MD5, SHA-1, SHA-256, *_WITH_SALT) возвращают исходное значение хеша.
      *
-     * @param encryptedPassword The encrypted or processed password string.
-     * @param encryptionType    The type of encryption/hashing that was used.
-     * @param key               The key used during encryption (relevant for "FEISTEL").
-     * @param salt              The salt used during encryption (relevant for "WITH_SALT").
-     * @param isPlainText       If true, the encryptedPassword is returned as plain text without processing.
-     * @return The decrypted password string, or the original hash value if the type was irreversible.
-     * @throws IllegalArgumentException if an unknown encryption type is provided for decryption.
+     * @param encryptedPassword Зашифрованная или обработанная строка пароля.
+     * @param encryptionType    Тип шифрования/хеширования, который был использован.
+     * @param key               Ключ, использованный при шифровании (актуально для "FEISTEL").
+     * @param salt              Соль, использованная при шифровании (актуально для "WITH_SALT").
+     * @param isPlainText       Если true, encryptedPassword возвращается как обычный текст без обработки.
+     * @return Расшифрованная строка пароля или исходное значение хеша, если тип был необратимым.
+     * @throws IllegalArgumentException если предоставлен неизвестный тип шифрования для расшифровки.
      */
     public static String decrypt(String encryptedPassword, String encryptionType, String key, String salt, boolean isPlainText) {
         if (isPlainText) {
-            return encryptedPassword; // Was stored in plain text
+            return encryptedPassword;
         }
         switch (encryptionType) {
             case "BASE64":
@@ -284,31 +269,27 @@ public class EncryptionService {
                 return decryptFeistel(encryptedPassword, key);
             case "WITH_SALT":
                 return decryptWithSalt(encryptedPassword, salt);
-            // MD5, SHA1, SHA256, *_WITH_SALT do not have a decrypt method
             case "MD5":
             case "SHA1":
             case "SHA256":
             case "MD5_WITH_SALT":
             case "SHA1_WITH_SALT":
             case "SHA256_WITH_SALT":
-                // These types are irreversible. Return the hashed value.
-                // The original password cannot be retrieved for these types.
                 return encryptedPassword;
-            case "PLAIN_TEXT": // Added to handle new type
+            case "PLAIN_TEXT":
                 return encryptedPassword;
             default:
-                throw new IllegalArgumentException("Unknown encryption type for decryption: " + encryptionType);
+                throw new IllegalArgumentException("Неизвестный тип шифрования для расшифровки: " + encryptionType);
         }
     }
 
-    // --- Internal Methods for Feistel Cipher ---
     /**
-     * Performs the core Feistel cipher operation on byte arrays.
+     * Выполняет основную операцию шифра Фейстеля над массивами байтов.
      *
-     * @param input   The input byte array to encrypt or decrypt.
-     * @param key     The key used for the operation.
-     * @param encrypt True to encrypt, false to decrypt.
-     * @return The resulting byte array after the Feistel operation.
+     * @param input   Входной массив байтов для шифрования или расшифровки.
+     * @param key     Ключ, используемый для операции.
+     * @param encrypt True для шифрования, false для расшифровки.
+     * @return Результирующий массив байтов после операции Фейстеля.
      */
     public static byte[] feistelCipher(byte[] input, byte[] key, boolean encrypt) {
         if (input.length % 2 != 0) {
@@ -338,11 +319,11 @@ public class EncryptionService {
     }
 
     /**
-     * A simple function used within the Feistel cipher.
+     * Простая функция, используемая внутри шифра Фейстеля.
      *
-     * @param halfData One half of the data block.
-     * @param key      The key.
-     * @return The result of the function applied to the data and key.
+     * @param halfData Одна половина блока данных.
+     * @param key      Ключ.
+     * @return Результат применения функции к данным и ключу.
      */
     public static byte[] feistelFunction(byte[] halfData, byte[] key) {
         byte[] output = new byte[halfData.length];
@@ -353,11 +334,11 @@ public class EncryptionService {
     }
 
     /**
-     * Performs XOR operation on two byte arrays.
+     * Выполняет операцию XOR над двумя массивами байтов.
      *
-     * @param a The first byte array.
-     * @param b The second byte array.
-     * @return The result of a XOR b.
+     * @param a Первый массив байтов.
+     * @param b Второй массив байтов.
+     * @return Результат a XOR b.
      */
     public static byte[] xorBytes(byte[] a, byte[] b) {
         byte[] result = new byte[a.length];

@@ -1,4 +1,3 @@
-// src/main/java/com/mrtigra/passwordmanger/WindowUtils.java
 package com.mrtigra.passwordmanger;
 
 import javafx.event.EventHandler;
@@ -13,25 +12,22 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Utility class for common window operations in the Password Manager application.
- * Provides methods for showing styled alerts and confirmation dialogs,
- * making windows draggable, and handling window state changes (minimize, maximize, close).
+ * Вспомогательный класс для общих операций с окнами в приложении Password Manager.
+ * Предоставляет методы для отображения стилизованных оповещений и диалогов подтверждения,
+ * делает окна перетаскиваемыми и обрабатывает изменения состояния окна (свернуть, развернуть, закрыть).
  */
 public class WindowUtils {
-    // Removed: private static final String CSS_PATH = ...
-    // CSS_PATH is no longer used as themes are applied individually via themePath parameter
-    // private static final String CSS_PATH = WindowUtils.class.getResource("/css/style.css").toExternalForm();
 
     /**
-     * Shows an alert dialog with specified title, header, content, and type.
-     * Applies the given theme stylesheet and font family to the dialog.
+     * Показывает диалог оповещения с указанным заголовком, заголовком, содержимым и типом.
+     * Применяет заданный стиль темы и семейство шрифтов к диалогу.
      *
-     * @param title      The title of the alert dialog.
-     * @param header     The header text of the alert dialog.
-     * @param content    The main content text of the alert dialog.
-     * @param type       The type of the alert (e.g., INFORMATION, WARNING, ERROR, CONFIRMATION).
-     * @param themePath  The path to the CSS theme file to apply, or null for default.
-     * @param fontFamily The font family to apply to the dialog, or null for default.
+     * @param title      Заголовок диалога оповещения.
+     * @param header     Текст заголовка диалога оповещения.
+     * @param content    Основной текст содержимого диалога оповещения.
+     * @param type       Тип оповещения (например, INFORMATION, WARNING, ERROR, CONFIRMATION).
+     * @param themePath  Путь к файлу темы CSS для применения или null для значения по умолчанию.
+     * @param fontFamily Семейство шрифтов для применения к диалогу или null для значения по умолчанию.
      */
     public static void showAlert(String title, String header, String content, Alert.AlertType type, String themePath, String fontFamily) {
         Alert alert = new Alert(type);
@@ -39,7 +35,6 @@ public class WindowUtils {
         alert.setHeaderText(header);
         alert.setContentText(content);
 
-        // Apply theme
         if (themePath != null) {
             java.net.URL resourceURL = WindowUtils.class.getResource(themePath);
             if (resourceURL != null) {
@@ -47,7 +42,6 @@ public class WindowUtils {
             }
         }
 
-        // Apply font
         if (fontFamily != null) {
             alert.getDialogPane().setStyle("-fx-font-family: \"" + fontFamily + "\", \"Inter\", sans-serif;");
         }
@@ -56,30 +50,30 @@ public class WindowUtils {
     }
 
     /**
-     * Shows an information alert dialog with specified title, header, and content.
-     * Applies the given theme stylesheet and font family to the dialog.
-     * This is a convenience method that defaults the alert type to INFORMATION.
+     * Показывает диалог информационного оповещения с указанным заголовком, заголовком и содержимым.
+     * Применяет заданный стиль темы и семейство шрифтов к диалогу.
+     * Это удобный метод, который по умолчанию устанавливает тип оповещения как INFORMATION.
      *
-     * @param title      The title of the alert dialog.
-     * @param header     The header text of the alert dialog.
-     * @param content    The main content text of the alert dialog.
-     * @param themePath  The path to the CSS theme file to apply, or null for default.
-     * @param fontFamily The font family to apply to the dialog, or null for default.
+     * @param title      Заголовок диалога оповещения.
+     * @param header     Текст заголовка диалога оповещения.
+     * @param content    Основной текст содержимого диалога оповещения.
+     * @param themePath  Путь к файлу темы CSS для применения или null для значения по умолчанию.
+     * @param fontFamily Семейство шрифтов для применения к диалогу или null для значения по умолчанию.
      */
     public static void showAlert(String title, String header, String content, String themePath, String fontFamily) {
         showAlert(title, header, content, Alert.AlertType.INFORMATION, themePath, fontFamily);
     }
 
     /**
-     * Shows a confirmation dialog with specified title, header, and content.
-     * Applies the given theme stylesheet and font family to the dialog.
+     * Показывает диалог подтверждения с указанным заголовком, заголовком и содержимым.
+     * Применяет заданный стиль темы и семейство шрифтов к диалогу.
      *
-     * @param title      The title of the confirmation dialog.
-     * @param header     The header text of the confirmation dialog.
-     * @param content    The main content text of the confirmation dialog.
-     * @param themePath  The path to the CSS theme file to apply, or null for default.
-     * @param fontFamily The font family to apply to the dialog, or null for default.
-     * @return true if the user clicked OK, false otherwise.
+     * @param title      Заголовок диалога подтверждения.
+     * @param header     Текст заголовка диалога подтверждения.
+     * @param content    Основной текст содержимого диалога подтверждения.
+     * @param themePath  Путь к файлу темы CSS для применения или null для значения по умолчанию.
+     * @param fontFamily Семейство шрифтов для применения к диалогу или null для значения по умолчанию.
+     * @return true, если пользователь нажал OK, иначе false.
      */
     public static boolean showConfirmation(String title, String header, String content, String themePath, String fontFamily) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -87,7 +81,6 @@ public class WindowUtils {
         alert.setHeaderText(header);
         alert.setContentText(content);
 
-        // Apply theme
         if (themePath != null) {
             java.net.URL resourceURL = WindowUtils.class.getResource(themePath);
             if (resourceURL != null) {
@@ -95,7 +88,6 @@ public class WindowUtils {
             }
         }
 
-        // Apply font
         if (fontFamily != null) {
             alert.getDialogPane().setStyle("-fx-font-family: \"" + fontFamily + "\", \"Inter\", sans-serif;");
         }
@@ -105,16 +97,15 @@ public class WindowUtils {
     }
 
 
-    // --- Existing window utility methods ---
     private static double _dragOffsetX = 0;
     private static double _dragOffsetY = 0;
 
     /**
-     * Makes the given stage draggable using the specified parent node as the drag handle.
-     * The stage's position is updated based on mouse movement events on the parent node.
+     * Делает заданную сцену перетаскиваемой, используя указанный родительский узел в качестве ручки перетаскивания.
+     * Положение сцены обновляется на основе событий движения мыши на родительском узле.
      *
-     * @param stage The stage to make draggable.
-     * @param root  The parent node that acts as the drag handle.
+     * @param stage Сцена для перетаскивания.
+     * @param root  Родительский узел, который действует как ручка перетаскивания.
      */
     public static void makeDraggable(Stage stage, Parent root) {
         root.setOnMousePressed(new EventHandler<MouseEvent>() {
@@ -147,9 +138,9 @@ public class WindowUtils {
     }
 
     /**
-     * Minimizes the given stage.
+     * Сворачивает заданную сцену.
      *
-     * @param stage The stage to minimize.
+     * @param stage Сцена для сворачивания.
      */
     public static void minimize(Stage stage) {
         if (stage != null) {
@@ -158,9 +149,9 @@ public class WindowUtils {
     }
 
     /**
-     * Toggles the maximized state of the given stage.
+     * Переключает состояние развернутости заданной сцены.
      *
-     * @param stage The stage to toggle maximization for.
+     * @param stage Сцена для переключения развертывания.
      */
     public static void toggleMaximize(Stage stage) {
         if (stage != null) {
@@ -169,20 +160,13 @@ public class WindowUtils {
     }
 
     /**
-     * Closes the given stage.
-     * Optionally, a confirmation dialog could be added here based on user settings or context.
+     * Закрывает заданную сцену.
+     * При необходимости, диалог подтверждения может быть добавлен здесь на основе пользовательских настроек или контекста.
      *
-     * @param stage       The stage to close.
-     * @param currentUser The current user (can be used for confirmation logic if needed).
+     * @param stage       Сцена для закрытия.
+     * @param currentUser Текущий пользователь (может использоваться для логики подтверждения, если необходимо).
      */
     public static void close(Stage stage, User currentUser) {
-        // Example: Confirmation logic could be added here if required
-        // String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
-        // String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
-        // String themePath = MainController.THEMES_MAP.get(theme);
-        // if (!showConfirmation("Confirm Close", "Close Application?", "Are you sure?", themePath, fontFamily)) {
-        //     return;
-        // }
         if (stage != null) {
             stage.close();
         }

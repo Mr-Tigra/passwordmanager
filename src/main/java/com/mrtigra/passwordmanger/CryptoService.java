@@ -16,24 +16,24 @@ import java.security.spec.InvalidKeySpecException;
 import java.util.Base64;
 
 /**
- * Provides cryptographic services for the password manager application.
- * Handles key generation, encryption/decryption of data and master keys using AES/GCM and PBKDF2.
+ * Предоставляет криптографические услуги для приложения менеджера паролей.
+ * Обрабатывает генерацию ключей, шифрование/дешифрование данных и мастер-ключей с использованием AES/GCM и PBKDF2.
  */
 public class CryptoService {
     private static final Logger logger = LogManager.getLogger(CryptoService.class);
 
     private static final String KEY_ALGORITHM = "AES";
     private static final String CIPHER_TRANSFORMATION = "AES/GCM/NoPadding";
-    private static final int GCM_TAG_LENGTH = 16; // 128 bits
-    private static final int GCM_IV_LENGTH = 12;  // 96 bits (рекомендуется для GCM)
+    private static final int GCM_TAG_LENGTH = 16;
+    private static final int GCM_IV_LENGTH = 12;
     private static final String PBKDF2_ALGORITHM = "PBKDF2WithHmacSHA256";
     private static final int PBKDF2_ITERATIONS = 100000;
-    private static final int KEY_LENGTH = 256; // bits
+    private static final int KEY_LENGTH = 256;
 
     /**
-     * Generates a random master key (32 bytes = 256 bits).
+     * Генерирует случайный мастер-ключ (32 байта = 256 бит).
      *
-     * @return A byte array containing the randomly generated master key.
+     * @return Массив байтов, содержащий случайно сгенерированный мастер-ключ.
      */
     public static byte[] generateMasterKey() {
         byte[] key = new byte[32];
@@ -42,13 +42,13 @@ public class CryptoService {
     }
 
     /**
-     * Encrypts data (e.g., a JSON string) using the provided master key and AES/GCM.
-     * The initialization vector (IV) is prepended to the ciphertext and the result is Base64 encoded.
+     * Шифрует данные (например, строку JSON) с использованием предоставленного мастер-ключа и AES/GCM.
+     * Вектор инициализации (IV) добавляется перед зашифрованным текстом, а результат кодируется в Base64.
      *
-     * @param plaintext  The plaintext string to encrypt.
-     * @param masterKey  The master key used for encryption.
-     * @return The Base64 encoded string containing the IV and ciphertext.
-     * @throws RuntimeException if encryption fails due to an underlying exception.
+     * @param plaintext  Строка открытого текста для шифрования.
+     * @param masterKey  Мастер-ключ, используемый для шифрования.
+     * @return Кодированная строка Base64, содержащая IV и зашифрованный текст.
+     * @throws RuntimeException если шифрование не удалось из-за внутреннего исключения.
      */
     public static String encryptWithMasterKey(String plaintext, byte[] masterKey) {
         try {
@@ -62,31 +62,30 @@ public class CryptoService {
 
             byte[] ciphertext = cipher.doFinal(plaintext.getBytes(java.nio.charset.StandardCharsets.UTF_8));
 
-            // IV + шифротекст
             ByteBuffer buffer = ByteBuffer.allocate(iv.length + ciphertext.length);
             buffer.put(iv);
             buffer.put(ciphertext);
             return Base64.getEncoder().encodeToString(buffer.array());
         } catch (Exception e) {
-            logger.error("Failed to encrypt with master key", e);
-            throw new RuntimeException("Encryption failed", e);
+            logger.error("Не удалось зашифровать с мастер-ключом", e);
+            throw new RuntimeException("Шифрование не удалось", e);
         }
     }
 
     /**
-     * Decrypts data using the provided master key and AES/GCM.
-     * Expects the input string to be Base64 encoded and contain the IV followed by the ciphertext.
+     * Расшифровывает данные с использованием предоставленного мастер-ключа и AES/GCM.
+     * Ожидает, что входная строка будет закодирована в Base64 и содержать IV, за которым следует зашифрованный текст.
      *
-     * @param encryptedData The Base64 encoded string containing the IV and ciphertext.
-     * @param masterKey     The master key used for decryption.
-     * @return The decrypted plaintext string.
-     * @throws RuntimeException if decryption fails due to an underlying exception or invalid data format.
+     * @param encryptedData Кодированная строка Base64, содержащая IV и зашифрованный текст.
+     * @param masterKey     Мастер-ключ, используемый для расшифровки.
+     * @return Расшифрованная строка открытого текста.
+     * @throws RuntimeException если расшифровка не удалась из-за внутреннего исключения или неверного формата данных.
      */
     public static String decryptWithMasterKey(String encryptedData, byte[] masterKey) {
         try {
             byte[] data = Base64.getDecoder().decode(encryptedData);
             if (data.length < GCM_IV_LENGTH) {
-                throw new IllegalArgumentException("Invalid encrypted data");
+                throw new IllegalArgumentException("Неверные зашифрованные данные");
             }
 
             byte[] iv = new byte[GCM_IV_LENGTH];
@@ -102,44 +101,44 @@ public class CryptoService {
             byte[] plaintext = cipher.doFinal(ciphertext);
             return new String(plaintext, java.nio.charset.StandardCharsets.UTF_8);
         } catch (Exception e) {
-            logger.error("Failed to decrypt with master key", e);
-            throw new RuntimeException("Decryption failed", e);
+            logger.error("Не удалось расшифровать с мастер-ключом", e);
+            throw new RuntimeException("Расшифровка не удалась", e);
         }
     }
 
     /**
-     * Encrypts the master key using a key derived from the user's password and salt via PBKDF2.
-     * The resulting encrypted master key is then encrypted again using {@link #encryptWithMasterKey(String, byte[])}
-     * with the derived key acting as the "master key" for this inner encryption.
-     * The final result is Base64 encoded.
+     * Шифрует мастер-ключ с использованием ключа, полученного из пароля пользователя и соли через PBKDF2.
+     * Результирующий зашифрованный мастер-ключ затем шифруется снова с использованием {@link #encryptWithMasterKey(String, byte[])}
+     * с производным ключом, действующим как "мастер-ключ" для этого внутреннего шифрования.
+     * Окончательный результат кодируется в Base64.
      *
-     * @param masterKey The master key to encrypt.
-     * @param password  The user's master password used to derive the encryption key.
-     * @param salt      The salt used in the PBKDF2 derivation.
-     * @return The Base64 encoded string of the double-encrypted master key.
-     * @throws RuntimeException if key encryption fails due to an underlying exception.
+     * @param masterKey Мастер-ключ для шифрования.
+     * @param password  Пароль пользователя, используемый для получения ключа шифрования.
+     * @param salt      Соль, используемая при выводе PBKDF2.
+     * @return Кодированная строка Base64 зашифрованного дважды мастер-ключа.
+     * @throws RuntimeException если шифрование ключа не удалось из-за внутреннего исключения.
      */
     public static String encryptMasterKey(byte[] masterKey, String password, byte[] salt) {
         try {
             byte[] keyFromPassword = deriveKey(password, salt, KEY_LENGTH);
             return encryptWithMasterKey(Base64.getEncoder().encodeToString(masterKey), keyFromPassword);
         } catch (Exception e) {
-            logger.error("Failed to encrypt master key with password", e);
-            throw new RuntimeException("Key encryption failed", e);
+            logger.error("Не удалось зашифровать мастер-ключ с помощью пароля", e);
+            throw new RuntimeException("Шифрование ключа не удалось", e);
         }
     }
 
     /**
-     * Decrypts the master key using a key derived from the user's password and salt via PBKDF2.
-     * First, it decrypts the {@code encryptedMasterKey} using the derived key (the inverse of the inner encryption
-     * performed in {@link #encryptMasterKey(byte[], String, byte[])}). Then, it decodes the result from Base64
-     * to retrieve the original master key bytes.
+     * Расшифровывает мастер-ключ с использованием ключа, полученного из пароля пользователя и соли через PBKDF2.
+     * Сначала он расшифровывает {@code encryptedMasterKey} с использованием производного ключа (обратное действие внутреннему шифрованию,
+     * выполненному в {@link #encryptMasterKey(byte[], String, byte[])}). Затем он декодирует результат из Base64
+     * для получения исходных байтов мастер-ключа.
      *
-     * @param encryptedMasterKey The Base64 encoded string of the double-encrypted master key.
-     * @param password           The user's master password used to derive the decryption key.
-     * @param salt               The salt used in the PBKDF2 derivation.
-     * @return The decrypted master key as a byte array.
-     * @throws RuntimeException if key decryption fails due to an underlying exception.
+     * @param encryptedMasterKey Кодированная строка Base64 зашифрованного дважды мастер-ключа.
+     * @param password           Пароль пользователя, используемый для получения ключа расшифровки.
+     * @param salt               Соль, используемая при выводе PBKDF2.
+     * @return Расшифрованный мастер-ключ в виде массива байтов.
+     * @throws RuntimeException если расшифровка ключа не удалась из-за внутреннего исключения.
      */
     public static byte[] decryptMasterKey(String encryptedMasterKey, String password, byte[] salt) {
         try {
@@ -147,20 +146,20 @@ public class CryptoService {
             String masterKeyB64 = decryptWithMasterKey(encryptedMasterKey, keyFromPassword);
             return Base64.getDecoder().decode(masterKeyB64);
         } catch (Exception e) {
-            logger.error("Failed to decrypt master key with password", e);
-            throw new RuntimeException("Key decryption failed", e);
+            logger.error("Не удалось расшифровать мастер-ключ с помощью пароля", e);
+            throw new RuntimeException("Расшифровка ключа не удалась", e);
         }
     }
 
     /**
-     * Derives a cryptographic key from a password and salt using PBKDF2.
+     * Получает криптографический ключ из пароля и соли с использованием PBKDF2.
      *
-     * @param password  The password string.
-     * @param salt      The salt bytes.
-     * @param keyLength The desired length of the derived key in bits.
-     * @return The derived key as a byte array.
-     * @throws NoSuchAlgorithmException if the PBKDF2 algorithm is not available.
-     * @throws InvalidKeySpecException  if the provided key specification is invalid.
+     * @param password  Строка пароля.
+     * @param salt      Байты соли.
+     * @param keyLength Желаемая длина производного ключа в битах.
+     * @return Производный ключ в виде массива байтов.
+     * @throws NoSuchAlgorithmException если алгоритм PBKDF2 недоступен.
+     * @throws InvalidKeySpecException  если предоставленная спецификация ключа недействительна.
      */
     private static byte[] deriveKey(String password, byte[] salt, int keyLength) throws NoSuchAlgorithmException, InvalidKeySpecException {
         PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, PBKDF2_ITERATIONS, keyLength);

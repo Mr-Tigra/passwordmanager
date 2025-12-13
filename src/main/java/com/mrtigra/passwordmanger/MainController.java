@@ -23,10 +23,10 @@ import java.util.*;
 import static java.util.Objects.requireNonNull;
 
 /**
- * Controller for the main application window.
- * Manages the display and interaction with password entries in a TableView,
- * handles adding, editing, deleting, importing, and exporting entries.
- * It also manages user settings like theme and font, and provides logout functionality.
+ * Контроллер для главного окна приложения.
+ * Управляет отображением и взаимодействием с записями паролей в TableView,
+ * обрабатывает добавление, редактирование, удаление, импорт и экспорт записей.
+ * Также управляет пользовательскими настройками, такими как тема и шрифт, и предоставляет функциональность выхода.
  */
 public class MainController {
     private static final Logger logger = LogManager.getLogger(MainController.class);
@@ -45,7 +45,7 @@ public class MainController {
 
     private ObservableList<PasswordEntry> passwordEntries = FXCollections.observableArrayList();
     private User currentUser;
-    private byte[] masterKey; // 🔑 Master key is stored in memory only
+    private byte[] masterKey;
 
     public static final Map<String, String> THEMES_MAP = Map.of(
             "light", "/css/light-theme.css",
@@ -53,8 +53,8 @@ public class MainController {
     );
 
     /**
-     * Initializes the controller. Sets up the TableView columns, the "Show Password" button
-     * in the actions column, and adds listeners for table selection changes.
+     * Инициализирует контроллер. Настраивает столбцы TableView, кнопку "Показать пароль"
+     * в столбце действий и добавляет слушатели для изменений выделения в таблице.
      */
     @FXML
     public void initialize() {
@@ -69,7 +69,7 @@ public class MainController {
                 showPasswordButton.setOnAction(e -> {
                     PasswordEntry entry = getTableRow().getItem();
                     if (entry != null) {
-                        showPassword(entry); // ✅ Just call the method that shows the dialog
+                        showPassword(entry);
                     }
                 });
                 showPasswordButton.getStyleClass().add("table-cell-action-button");
@@ -88,10 +88,10 @@ public class MainController {
     }
 
     /**
-     * Shows the password for a selected entry in a dialog.
-     * Decrypts the password using the entry's stored encryption method and displays it.
+     * Показывает пароль для выбранной записи в диалоговом окне.
+     * Расшифровывает пароль с использованием сохраненного метода шифрования записи и отображает его.
      *
-     * @param entry The password entry whose password is to be shown.
+     * @param entry Запись пароля, чей пароль нужно показать.
      */
     private void showPassword(PasswordEntry entry) {
         String encryptedValue = entry.getEncryptedPassword();
@@ -100,24 +100,21 @@ public class MainController {
         String salt = entry.getSalt();
         boolean plain = entry.isPlainText();
 
-        // First, decrypt using EncryptionService (if possible)
         String decrypted;
         try {
             decrypted = EncryptionService.decrypt(encryptedValue, type, key, salt, plain);
         } catch (Exception e) {
-            logger.error("Decryption error", e);
-            decrypted = "[Decryption failed: " + e.getMessage() + "]";
+            logger.error("Ошибка расшифровки", e);
+            decrypted = "[Расшифровка не удалась: " + e.getMessage() + "]";
         }
 
-        // Show the result
         Dialog<String> dialog = new Dialog<>();
-        dialog.setTitle("Password for " + entry.getTitle());
+        dialog.setTitle("Пароль для " + entry.getTitle());
         dialog.setHeaderText(null);
         dialog.setContentText(decrypted);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.OK);
         dialog.initOwner(mainRoot.getScene().getWindow());
 
-        // Apply style (as in handleLogout)
         String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
         String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
         String path = MainController.THEMES_MAP.get(theme);
@@ -125,24 +122,23 @@ public class MainController {
             java.net.URL url = getClass().getResource(path);
             if (url != null) dialog.getDialogPane().getStylesheets().add(url.toExternalForm());
         }
-        if (fontFamily != null) // Use the fontFamily variable
+        if (fontFamily != null)
             dialog.getDialogPane().setStyle("-fx-font-family: \"" + fontFamily + "\", sans-serif");
 
         dialog.showAndWait();
     }
 
     /**
-     * Sets the current user and master key after successful login.
-     * Loads the saved password entries.
+     * Устанавливает текущего пользователя и мастер-ключ после успешного входа.
+     * Загружает сохраненные записи паролей.
      *
-     * @param user      The logged-in user.
-     * @param masterKey The master key decrypted using the user's password.
+     * @param user      Вошедший пользователь.
+     * @param masterKey Мастер-ключ, расшифрованный с использованием пароля пользователя.
      */
-    // 🔑 Sets user and master key after successful login
     public void setUserData(User user, byte[] masterKey) {
         this.currentUser = user;
         this.masterKey = masterKey;
-        logger.info("User data and master key loaded for: {}", user.getLogin());
+        logger.info("Пользовательские данные и мастер-ключ загружены для: {}", user.getLogin());
         Platform.runLater(() -> {
             if (mainRoot.getScene() != null) {
                 applyUserFont();
@@ -153,7 +149,7 @@ public class MainController {
     }
 
     /**
-     * Loads password entries from the encrypted storage file using the master key.
+     * Загружает записи паролей из зашифрованного файла хранилища с использованием мастер-ключа.
      */
     private void loadPasswords() {
         try {
@@ -161,67 +157,63 @@ public class MainController {
             List<PasswordEntry> loaded = StorageService.loadEntries(masterKey);
             passwordEntries.addAll(loaded);
             passwordTable.setItems(passwordEntries);
-            logger.info("Loaded {} password entries.", passwordEntries.size());
+            logger.info("Загружено {} записей паролей.", passwordEntries.size());
         } catch (IOException e) {
-            logger.error("Failed to load entries: {}", e.getMessage(), e);
-            // Apply style to the alert
+            logger.error("Не удалось загрузить записи: {}", e.getMessage(), e);
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Error", "Load Failed", "Could not load password entries.", Alert.AlertType.ERROR, themePath, fontFamily);
+            WindowUtils.showAlert("Error", "Загрузка не удалась", "Не удалось загрузить записи паролей.", Alert.AlertType.ERROR, themePath, fontFamily);
         }
     }
 
     /**
-     * Opens the dialog to add a new password entry.
+     * Открывает диалог для добавления новой записи пароля.
      */
     @FXML public void addNewEntry() { openEntryDialog(null); }
 
     /**
-     * Opens the dialog to edit the currently selected password entry.
-     * Shows a warning if no entry is selected.
+     * Открывает диалог для редактирования текущей выбранной записи пароля.
+     * Показывает предупреждение, если запись не выбрана.
      */
     @FXML public void editSelectedEntry() {
         PasswordEntry sel = passwordTable.getSelectionModel().getSelectedItem();
         if (sel != null) openEntryDialog(sel);
         else {
-            // Apply style to the alert
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Warning", "No Selection", "Select an entry to edit.", Alert.AlertType.WARNING, themePath, fontFamily);
+            WindowUtils.showAlert("Warning", "Нет выделения", "Выберите запись для редактирования.", Alert.AlertType.WARNING, themePath, fontFamily);
         }
     }
 
     /**
-     * Deletes the currently selected password entry after user confirmation.
+     * Удаляет текущую выбранную запись пароля после подтверждения пользователя.
      */
     @FXML
     public void deleteSelectedEntry() {
         PasswordEntry sel = passwordTable.getSelectionModel().getSelectedItem();
         if (sel == null) return;
 
-        // Apply style to confirmation
         String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
         String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
         String themePath = MainController.THEMES_MAP.get(theme);
-        if (WindowUtils.showConfirmation("Confirm", "Delete Entry?", "Delete '" + sel.getTitle() + "'?", themePath, fontFamily)) {
+        if (WindowUtils.showConfirmation("Подтвердить", "Удалить запись?", "Удалить '" + sel.getTitle() + "'?", themePath, fontFamily)) {
             passwordEntries.remove(sel);
             try {
                 StorageService.saveEntries(passwordEntries, masterKey);
-                logger.info("Deleted entry: {}", sel.getTitle());
+                logger.info("Удалена запись: {}", sel.getTitle());
             } catch (IOException e) {
-                logger.error("Save failed after deletion: {}", e.getMessage(), e);
-                passwordEntries.add(sel); // rollback
-                // Apply style to the alert
-                WindowUtils.showAlert("Error", "Delete Failed", "Could not save changes.", Alert.AlertType.ERROR, themePath, fontFamily);
+                logger.error("Сохранение не удалось после удаления: {}", e.getMessage(), e);
+                passwordEntries.add(sel);
+                WindowUtils.showAlert("Error", "Удаление не удалось", "Не удалось сохранить изменения.", Alert.AlertType.ERROR, themePath, fontFamily);
             }
         }
     }
 
 
     /**
-     * Opens the settings dialog.
+     * Открывает диалог настроек.
      */
     @FXML
     public void openSettings() {
@@ -232,11 +224,11 @@ public class MainController {
 
             Stage stage = new Stage();
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
-            String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null; // Get font
+            String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String path = THEMES_MAP.getOrDefault(theme, THEMES_MAP.get("dark"));
             java.net.URL url = getClass().getResource(path);
             if (url != null) scene.getStylesheets().add(url.toExternalForm());
-            if (fontFamily != null) // Apply font
+            if (fontFamily != null)
                 scene.getRoot().setStyle("-fx-font-family: \"" + fontFamily + "\", sans-serif");
 
             stage.setScene(scene);
@@ -252,58 +244,54 @@ public class MainController {
                 applyUserTheme();
             });
         } catch (IOException e) {
-            logger.error("Failed to open settings: {}", e.getMessage(), e);
-            // Apply style to the alert
+            logger.error("Не удалось открыть настройки: {}", e.getMessage(), e);
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Error", "Settings Failed", "Could not open settings.", Alert.AlertType.ERROR, themePath, fontFamily);
+            WindowUtils.showAlert("Error", "Настройки не удалась", "Не удалось открыть настройки.", Alert.AlertType.ERROR, themePath, fontFamily);
         }
     }
 
     /**
-     * Exports the current password entries to a JSON file.
-     * The exported file contains the *processed* passwords (e.g., encrypted, hashed, or plain text).
+     * Экспортирует текущие записи паролей в JSON файл.
+     * Экспортируемый файл содержит *обработанные* пароли (например, зашифрованные, хешированные или обычный текст).
      */
     @FXML
     public void exportPasswords() {
         FileChooser fc = new FileChooser();
-        fc.setTitle("Export Entries");
+        fc.setTitle("Экспорт записей");
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
         File f = fc.showSaveDialog(mainRoot.getScene().getWindow());
         if (f != null) {
             try {
-                // ⚠️ Export to OPEN JSON - only if the user understands the risks
                 List<PasswordEntryData> data = passwordEntries.stream()
                         .map(PasswordEntry::toData)
                         .toList();
                 String json = new com.google.gson.GsonBuilder().setPrettyPrinting().create().toJson(data);
                 Files.writeString(f.toPath(), json);
-                logger.info("Exported {} entries to: {}", passwordEntries.size(), f.getAbsolutePath());
-                // Apply style to the alert
+                logger.info("Экспортировано {} записей в: {}", passwordEntries.size(), f.getAbsolutePath());
                 String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
                 String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
                 String themePath = MainController.THEMES_MAP.get(theme);
-                WindowUtils.showAlert("Success", "Export OK", "Exported to:\n" + f.getAbsolutePath(), Alert.AlertType.INFORMATION, themePath, fontFamily);
+                WindowUtils.showAlert("Success", "Экспорт ОК", "Экспортировано в:\n" + f.getAbsolutePath(), Alert.AlertType.INFORMATION, themePath, fontFamily);
             } catch (Exception e) {
-                logger.error("Export failed: {}", e.getMessage(), e);
-                // Apply style to the alert
+                logger.error("Экспорт не удался: {}", e.getMessage(), e);
                 String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
                 String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
                 String themePath = MainController.THEMES_MAP.get(theme);
-                WindowUtils.showAlert("Error", "Export Failed", e.getMessage(), Alert.AlertType.ERROR, themePath, fontFamily);
+                WindowUtils.showAlert("Error", "Экспорт не удался", e.getMessage(), Alert.AlertType.ERROR, themePath, fontFamily);
             }
         }
     }
 
     /**
-     * Imports password entries from a JSON file.
-     * Merges the imported entries with the existing ones, skipping duplicates.
+     * Импортирует записи паролей из JSON файла.
+     * Объединяет импортированные записи с существующими, пропуская дубликаты.
      */
     @FXML
     public void importPasswords() {
         FileChooser fc = new FileChooser();
-        fc.setTitle("Import Entries");
+        fc.setTitle("Импорт записей");
         fc.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON", "*.json"));
         File f = fc.showOpenDialog(mainRoot.getScene().getWindow());
         if (f != null && f.exists()) {
@@ -321,44 +309,40 @@ public class MainController {
                     if (exists) dup++; else unique.add(e);
                 }
                 if (unique.isEmpty()) {
-                    // Apply style to the alert
                     String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
                     String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
                     String themePath = MainController.THEMES_MAP.get(theme);
-                    WindowUtils.showAlert("Info", "No New Entries", "All entries were duplicates (" + dup + ").", Alert.AlertType.INFORMATION, themePath, fontFamily);
+                    WindowUtils.showAlert("Info", "Нет новых записей", "Все записи были дубликатами (" + dup + ").", Alert.AlertType.INFORMATION, themePath, fontFamily);
                     return;
                 }
                 passwordEntries.addAll(unique);
                 StorageService.saveEntries(passwordEntries, masterKey);
-                logger.info("Imported {} entries ({} duplicates skipped).", unique.size(), dup);
-                // Apply style to the alert
+                logger.info("Импортировано {} записей ({} дубликатов пропущено).", unique.size(), dup);
                 String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
                 String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
                 String themePath = MainController.THEMES_MAP.get(theme);
-                WindowUtils.showAlert("Success", "Import OK",
-                        "Imported " + unique.size() + " new entries.\n(" + dup + " duplicates skipped.)", Alert.AlertType.INFORMATION, themePath, fontFamily);
+                WindowUtils.showAlert("Success", "Импорт ОК",
+                        "Импортировано " + unique.size() + " новых записей.\n(" + dup + " дубликатов пропущено.)", Alert.AlertType.INFORMATION, themePath, fontFamily);
             } catch (Exception e) {
-                logger.error("Import failed: {}", e.getMessage(), e);
-                // Apply style to the alert
+                logger.error("Импорт не удался: {}", e.getMessage(), e);
                 String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
                 String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
                 String themePath = MainController.THEMES_MAP.get(theme);
-                WindowUtils.showAlert("Error", "Import Failed", e.getMessage(), Alert.AlertType.ERROR, themePath, fontFamily);
+                WindowUtils.showAlert("Error", "Импорт не удался", e.getMessage(), Alert.AlertType.ERROR, themePath, fontFamily);
             }
         }
     }
 
     /**
-     * Logs out the current user and returns to the login screen.
-     * Asks for confirmation before logging out.
+     * Выходит из текущего пользователя и возвращается к экрану входа.
+     * Спрашивает подтверждение перед выходом.
      */
     @FXML
     public void handleLogout() {
-        // Apply style to confirmation
         String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
         String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
         String themePath = MainController.THEMES_MAP.get(theme);
-        if (WindowUtils.showConfirmation("Confirm Logout", "Log out?", "Are you sure?", themePath, fontFamily)) {
+        if (WindowUtils.showConfirmation("Подтвердить выход", "Выйти?", "Вы уверены?", themePath, fontFamily)) {
             Stage current = (Stage) mainRoot.getScene().getWindow();
             double w = current.getWidth(), h = current.getHeight();
             current.close();
@@ -367,11 +351,11 @@ public class MainController {
                 Parent root = loader.load();
                 Scene scene = new Scene(root, w, h);
                 String loginTheme = (currentUser != null) ? currentUser.getTheme() : "dark";
-                String loginFontFamily = (currentUser != null) ? currentUser.getFontFamily() : null; // Get font
+                String loginFontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
                 String loginPath = THEMES_MAP.getOrDefault(loginTheme, THEMES_MAP.get("dark"));
                 java.net.URL url = getClass().getResource(loginPath);
                 if (url != null) scene.getStylesheets().add(url.toExternalForm());
-                if (loginFontFamily != null) // Apply font
+                if (loginFontFamily != null)
                     scene.getRoot().setStyle("-fx-font-family: \"" + loginFontFamily + "\", sans-serif");
                 Stage loginStage = new Stage();
                 loginStage.setScene(scene);
@@ -380,16 +364,16 @@ public class MainController {
                 WindowUtils.makeDraggable(loginStage, root);
                 loginStage.show();
             } catch (IOException e) {
-                logger.error("Failed to reopen login: {}", e.getMessage(), e);
+                logger.error("Не удалось снова открыть вход: {}", e.getMessage(), e);
             }
         }
     }
 
 
     /**
-     * Opens the dialog to add or edit a password entry.
+     * Открывает диалог для добавления или редактирования записи пароля.
      *
-     * @param entry The entry to edit, or null if adding a new one.
+     * @param entry Запись для редактирования или null если добавляем новую.
      */
     private void openEntryDialog(PasswordEntry entry) {
         try {
@@ -399,70 +383,68 @@ public class MainController {
 
             Stage stage = new Stage();
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
-            String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null; // Get font
+            String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String path = THEMES_MAP.getOrDefault(theme, THEMES_MAP.get("dark"));
             java.net.URL url = getClass().getResource(path);
             if (url != null) scene.getStylesheets().add(url.toExternalForm());
-            if (fontFamily != null) // Apply font
+            if (fontFamily != null)
                 scene.getRoot().setStyle("-fx-font-family: \"" + fontFamily + "\", sans-serif");
 
             stage.setScene(scene);
-            stage.setTitle(entry != null ? "Edit Entry" : "Add Entry");
+            stage.setTitle(entry != null ? "Редактировать запись" : "Добавить запись");
             stage.initOwner((Stage) mainRoot.getScene().getWindow());
             stage.initStyle(StageStyle.UNDECORATED);
             EntryController ctrl = loader.getController();
             ctrl.setMainController(this);
             ctrl.setUserData(currentUser);
-            ctrl.setEntryData(entry, masterKey); // ← pass master key for secure saving
+            ctrl.setEntryData(entry, masterKey);
             WindowUtils.makeDraggable(stage, root);
             stage.showAndWait();
         } catch (IOException e) {
-            logger.error("Failed to open entry dialog: {}", e.getMessage(), e);
-            // Apply style to the alert
+            logger.error("Не удалось открыть диалог записи: {}", e.getMessage(), e);
             String userTheme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String userFontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(userTheme);
-            WindowUtils.showAlert("Error", "Dialog Failed", "Could not open entry form.", Alert.AlertType.ERROR, themePath, userFontFamily);
+            WindowUtils.showAlert("Error", "Диалог не удался", "Не удалось открыть форму записи.", Alert.AlertType.ERROR, themePath, userFontFamily);
         }
     }
 
     /**
-     * Gets the observable list of password entries.
+     * Получает наблюдаемый список записей паролей.
      *
-     * @return The list of password entries.
+     * @return Список записей паролей.
      */
     public ObservableList<PasswordEntry> getPasswordEntries() {
         return passwordEntries;
     }
 
     /**
-     * Saves the list of password entries to the encrypted storage file using the master key.
+     * Сохраняет список записей паролей в зашифрованный файл хранилища с использованием мастер-ключа.
      *
-     * @param entries The list of entries to save.
+     * @param entries Список записей для сохранения.
      */
     public void saveEntries(List<PasswordEntry> entries) {
         try {
             StorageService.saveEntries(entries, masterKey);
-            logger.info("Saved {} entries.", entries.size());
+            logger.info("Сохранено {} записей.", entries.size());
         } catch (IOException e) {
-            logger.error("Failed to save entries: {}", e.getMessage(), e);
-            // Apply style to the alert
+            logger.error("Не удалось сохранить записи: {}", e.getMessage(), e);
             String theme = (currentUser != null) ? currentUser.getTheme() : "dark";
             String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
             String themePath = MainController.THEMES_MAP.get(theme);
-            WindowUtils.showAlert("Error", "Save Failed", "Could not save changes.", Alert.AlertType.ERROR, themePath, fontFamily);
+            WindowUtils.showAlert("Error", "Сохранение не удалось", "Не удалось сохранить изменения.", Alert.AlertType.ERROR, themePath, fontFamily);
         }
     }
 
     /**
-     * Refreshes the password table by reloading entries from storage.
+     * Обновляет таблицу паролей, перезагружая записи из хранилища.
      */
     public void refreshTable() {
         loadPasswords();
     }
 
     /**
-     * Applies the user's selected theme to the main window's scene.
+     * Применяет выбранную пользователем тему к сцене главного окна.
      */
     void applyUserTheme() {
         Scene scene = mainRoot.getScene();
@@ -473,12 +455,12 @@ public class MainController {
         java.net.URL url = getClass().getResource(path);
         if (url != null) {
             scene.getStylesheets().add(url.toExternalForm());
-            logger.info("Applied theme: {}", theme);
+            logger.info("Применена тема: {}", theme);
         }
     }
 
     /**
-     * Applies the user's selected font to the main window's root layout.
+     * Применяет выбранный пользователем шрифт к корневому макету главного окна.
      */
     void applyUserFont() {
         if (currentUser != null && currentUser.getFontFamily() != null) {

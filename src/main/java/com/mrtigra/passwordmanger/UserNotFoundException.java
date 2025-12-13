@@ -1,24 +1,24 @@
 package com.mrtigra.passwordmanger;
 
 /**
- * Custom exception thrown when attempting to load a user but the data file does not exist.
+ * Пользовательское исключение, выбрасываемое при попытке загрузить пользователя, но файл данных не существует.
  */
 public class UserNotFoundException extends Exception {
 
     /**
-     * Constructs a new exception with the specified detail message.
+     * Создает новое исключение с указанным подробным сообщением.
      *
-     * @param message The detail message.
+     * @param message Подробное сообщение.
      */
     public UserNotFoundException(String message) {
         super(message);
     }
 
     /**
-     * Constructs a new exception with the specified detail message and cause.
+     * Создает новое исключение с указанным подробным сообщением и причиной.
      *
-     * @param message The detail message.
-     * @param cause   The cause of the exception.
+     * @param message Подробное сообщение.
+     * @param cause   Причина исключения.
      */
     public UserNotFoundException(String message, Throwable cause) {
         super(message, cause);

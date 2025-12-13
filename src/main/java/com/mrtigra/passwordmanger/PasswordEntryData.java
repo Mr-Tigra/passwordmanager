@@ -3,9 +3,9 @@ package com.mrtigra.passwordmanger;
 import com.google.gson.annotations.SerializedName;
 
 /**
- * Data class representing the serializable data of a password entry.
- * Used primarily for JSON serialization and deserialization with Gson.
- * Contains the core information of a PasswordEntry without JavaFX properties.
+ * Класс данных, представляющий сериализуемые данные записи пароля.
+ * Используется в основном для сериализации и десериализации JSON с помощью Gson.
+ * Содержит основную информацию о PasswordEntry без свойств JavaFX.
  */
 public class PasswordEntryData {
 
@@ -40,23 +40,23 @@ public class PasswordEntryData {
     private boolean isPlainText;
 
     /**
-     * Default constructor required for Gson deserialization.
+     * Конструктор по умолчанию, необходимый для десериализации Gson.
      */
     public PasswordEntryData() {}
 
     /**
-     * Full constructor for creating a PasswordEntryData object.
+     * Полный конструктор для создания объекта PasswordEntryData.
      *
-     * @param id                 Unique identifier for the entry.
-     * @param title              Descriptive title for the entry (e.g., "Gmail Account").
-     * @param username           Username associated with the entry.
-     * @param encryptedPassword  The password string, processed according to the encryption type (e.g., encrypted, hashed, or plain text).
-     * @param url                Optional URL related to the entry.
-     * @param notes              Optional notes for the entry.
-     * @param encryptionType     The type of encryption/hashing used for the password ("BASE64", "MD5", etc.).
-     * @param key                The Base64-encoded key used for encryption (if applicable, e.g., for "FEISTEL").
-     * @param salt               The Base64-encoded salt used for encryption/hashing (if applicable, e.g., for "_WITH_SALT" types).
-     * @param isPlainText        Flag indicating if the password is stored in plain text (true) or processed (false).
+     * @param id                 Уникальный идентификатор записи.
+     * @param title              Описательный заголовок записи (например, "Учетная запись Gmail").
+     * @param username           Имя пользователя, связанное с записью.
+     * @param encryptedPassword  Строка пароля, обработанная в соответствии с типом шифрования (например, зашифрованная, хешированная или обычный текст).
+     * @param url                Необязательный URL, связанный с записью.
+     * @param notes              Необязательные заметки для записи.
+     * @param encryptionType     Тип шифрования/хеширования, использованный для пароля ("BASE64", "MD5" и т.д.).
+     * @param key                Ключ в формате Base64, используемый для шифрования (если применимо, например, для "FEISTEL").
+     * @param salt               Соль в формате Base64, используемая для шифрования/хеширования (если применимо, например, для типов "_WITH_SALT").
+     * @param isPlainText        Флаг, указывающий, хранится ли пароль в виде обычного текста (true) или обработан (false).
      */
     public PasswordEntryData(String id, String title, String username, String encryptedPassword,
                              String url, String notes, String encryptionType, String key, String salt, boolean isPlainText) {
@@ -72,7 +72,7 @@ public class PasswordEntryData {
         this.isPlainText = isPlainText;
     }
 
-    // Getters and Setters
+    // Геттеры и сеттеры
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
 

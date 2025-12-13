@@ -4,13 +4,12 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.property.StringProperty;
 
 /**
- * Represents a single password entry in the password manager application.
- * Contains details such as title, username, encrypted password, URL, notes,
- * and information about the encryption method used (type, key, salt).
+ * Представляет одну запись пароля в приложении менеджера паролей.
+ * Содержит сведения, такие как заголовок, имя пользователя, зашифрованный пароль, URL, заметки,
+ * и информацию о методе шифрования, который использовался (тип, ключ, соль).
  */
 public class PasswordEntry {
 
-    // Fields for storing entry data
     private final StringProperty id = new SimpleStringProperty();
     private final StringProperty title = new SimpleStringProperty();
     private final StringProperty username = new SimpleStringProperty();
@@ -18,23 +17,23 @@ public class PasswordEntry {
     private final StringProperty url = new SimpleStringProperty();
     private final StringProperty notes = new SimpleStringProperty();
     private final StringProperty encryptionType = new SimpleStringProperty();
-    private final StringProperty key = new SimpleStringProperty();      // Encryption key (if used), Base64 encoded string
-    private final StringProperty salt = new SimpleStringProperty();     // Salt (if used), Base64 encoded string
-    private boolean isPlainText;                                        // Flag: whether the password is stored in plain text
+    private final StringProperty key = new SimpleStringProperty();
+    private final StringProperty salt = new SimpleStringProperty();
+    private boolean isPlainText;
 
     /**
-     * Constructor for creating a new password entry.
+     * Конструктор для создания новой записи пароля.
      *
-     * @param id                 Unique identifier for the entry.
-     * @param title              Descriptive title for the entry (e.g., "Gmail Account").
-     * @param username           Username associated with the entry.
-     * @param encryptedPassword  The password string, processed according to the encryption type (e.g., encrypted, hashed, or plain text).
-     * @param url                Optional URL related to the entry.
-     * @param notes              Optional notes for the entry.
-     * @param encryptionType     The type of encryption/hashing used for the password ("BASE64", "MD5", etc.).
-     * @param key                The Base64-encoded key used for encryption (if applicable, e.g., for "FEISTEL").
-     * @param salt               The Base64-encoded salt used for encryption/hashing (if applicable, e.g., for "_WITH_SALT" types).
-     * @param isPlainText        Flag indicating if the password is stored in plain text (true) or processed (false).
+     * @param id                 Уникальный идентификатор записи.
+     * @param title              Описательный заголовок записи (например, "Учетная запись Gmail").
+     * @param username           Имя пользователя, связанное с записью.
+     * @param encryptedPassword  Строка пароля, обработанная в соответствии с типом шифрования (например, зашифрованная, хешированная или обычный текст).
+     * @param url                Необязательный URL, связанный с записью.
+     * @param notes              Необязательные заметки для записи.
+     * @param encryptionType     Тип шифрования/хеширования, использованный для пароля ("BASE64", "MD5" и т.д.).
+     * @param key                Ключ в формате Base64, используемый для шифрования (если применимо, например, для "FEISTEL").
+     * @param salt               Соль в формате Base64, используемая для шифрования/хеширования (если применимо, например, для типов "_WITH_SALT").
+     * @param isPlainText        Флаг, указывающий, хранится ли пароль в виде обычного текста (true) или обработан (false).
      */
     public PasswordEntry(String id, String title, String username, String encryptedPassword,
                          String url, String notes, String encryptionType, String key, String salt, boolean isPlainText) {
@@ -51,7 +50,7 @@ public class PasswordEntry {
     }
 
 
-    // --- Getters (return Property) ---
+    // --- Геттеры (возвращают Property) ---
     public StringProperty idProperty() { return id; }
     public StringProperty titleProperty() { return title; }
     public StringProperty usernameProperty() { return username; }
@@ -61,8 +60,6 @@ public class PasswordEntry {
     public StringProperty encryptionTypeProperty() { return encryptionType; }
     public StringProperty keyProperty() { return key; }
     public StringProperty saltProperty() { return salt; }
-
-    // --- Getters (return values) ---
     public String getId() { return id.get(); }
     public String getTitle() { return title.get(); }
     public String getUsername() { return username.get(); }
@@ -74,7 +71,7 @@ public class PasswordEntry {
     public String getSalt() { return salt.get(); }
     public boolean isPlainText() { return isPlainText; }
 
-    // --- Setters (set values) ---
+    // --- Сеттеры (устанавливают значения) ---
     public void setId(String id) { this.id.set(id); }
     public void setTitle(String title) { this.title.set(title); }
     public void setUsername(String username) { this.username.set(username); }
@@ -87,14 +84,14 @@ public class PasswordEntry {
     public void setPlainText(boolean plainText) { this.isPlainText = plainText; }
 
     /**
-     * Converts this PasswordEntry object to a PasswordEntryData object.
+     * Преобразует этот объект PasswordEntry в объект PasswordEntryData.
      *
-     * @return A new PasswordEntryData instance containing the data from this entry.
+     * @return Новый экземпляр PasswordEntryData, содержащий данные из этой записи.
      */
     public PasswordEntryData toData() {
         return new PasswordEntryData(
                 this.getId(),
-                this.getTitle(),             // getValue() -> get()
+                this.getTitle(),
                 this.getUsername(),
                 this.getEncryptedPassword(),
                 this.getUrl(),
@@ -107,10 +104,10 @@ public class PasswordEntry {
     }
 
     /**
-     * Creates a PasswordEntry object from a PasswordEntryData object.
+     * Создает объект PasswordEntry из объекта PasswordEntryData.
      *
-     * @param data The PasswordEntryData object containing the entry data.
-     * @return A new PasswordEntry instance populated with the data from the provided object.
+     * @param data Объект PasswordEntryData, содержащий данные записи.
+     * @return Новый экземпляр PasswordEntry, заполненный данными из предоставленного объекта.
      */
     public static PasswordEntry fromData(PasswordEntryData data) {
         PasswordEntry entry = new PasswordEntry(
