@@ -1,10 +1,8 @@
 // src/test/java/com/mrtigra/passwordmanger/UserServiceTest.java
 package com.mrtigra.passwordmanger;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.*;
+
 import static org.junit.jupiter.api.Assertions.*;
 import java.io.File;
 import java.io.IOException;
@@ -20,7 +18,7 @@ class UserServiceTest {
     @BeforeEach
     void setUp() throws IOException {
         // Создаём временный файл для тестов
-        tempUserFile = Paths.get("temp_user_data_test.json");
+        tempUserFile = Paths.get("user_data.json");
         // Удаляем старый файл, если он остался от прошлого теста
         Files.deleteIfExists(tempUserFile);
         userService = new UserService(); // UserService теперь использует UserStorageService
@@ -85,10 +83,12 @@ class UserServiceTest {
             // Попробуем залогиниться с изначальным паролем - должно получиться
             User authenticatedWithInitialPass = userService.authenticateUser(login, initialPassword);
             assertNotNull(authenticatedWithInitialPass, "Пользователь должен аутентифицироваться с изначальным паролем");
+
+
+        }
+        @AfterEach
+        void tearDown() throws IOException {
+            Files.deleteIfExists(tempUserFile); // Удаляем после каждого теста
         }
     }
-
-    // Убедимся, что временный файл удаляется после каждого теста
-    // Это можно сделать через @AfterEach, но в простых случаях можно положиться на GC и ручную очистку.
-    // Лучше всего использовать @TempDir от JUnit Jupiter, но для простоты используем ручную очистку в setUp.
 }

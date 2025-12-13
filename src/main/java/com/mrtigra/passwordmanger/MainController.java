@@ -8,6 +8,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
 import javafx.stage.Modality;
@@ -18,6 +20,7 @@ import org.apache.logging.log4j.Logger;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.util.*;
 import static java.util.Objects.requireNonNull;
@@ -53,7 +56,7 @@ public class MainController {
     );
 
     /**
-     * Инициализирует контроллер. Настраивает столбцы TableView, кнопку "Показать пароль"
+     * Инициализирует контроллер. Настраивает столбцы TableView, кнопку "Копировать"
      * в столбце действий и добавляет слушатели для изменений выделения в таблице.
      */
     @FXML
@@ -64,7 +67,7 @@ public class MainController {
         colNotes.setCellValueFactory(cell -> cell.getValue().notesProperty());
 
         colActions.setCellFactory(col -> new TableCell<>() {
-            private final Button showPasswordButton = new Button("Показать пароль");
+            private final Button showPasswordButton = new Button("Копировать");
             {
                 showPasswordButton.setOnAction(e -> {
                     PasswordEntry entry = getTableRow().getItem();
@@ -88,10 +91,10 @@ public class MainController {
     }
 
     /**
-     * Показывает пароль для выбранной записи в диалоговом окне.
-     * Расшифровывает пароль с использованием сохраненного метода шифрования записи и отображает его.
+     * Копирует пароль для выбранной записи в диалоговом окне.
+     * Расшифровывает пароль с использованием сохраненного метода шифрования записи отображает его и копирует.
      *
-     * @param entry Запись пароля, чей пароль нужно показать.
+     * @param entry Запись пароля, чей пароль нужно скопировать.
      */
     private void showPassword(PasswordEntry entry) {
         String encryptedValue = entry.getEncryptedPassword();
@@ -108,8 +111,13 @@ public class MainController {
             decrypted = "[Расшифровка не удалась: " + e.getMessage() + "]";
         }
 
+        Clipboard clipboard = Clipboard.getSystemClipboard();
+        ClipboardContent content = new ClipboardContent();
+        content.putString(decrypted);
+        clipboard.setContent(content);
+
         Dialog<String> dialog = new Dialog<>();
-        dialog.setTitle("Пароль для " + entry.getTitle());
+        dialog.setTitle("Успешно скопирован пароль для " + entry.getTitle());
         dialog.setHeaderText(null);
         dialog.setContentText(decrypted);
         dialog.getDialogPane().getButtonTypes().add(ButtonType.OK);
@@ -119,14 +127,14 @@ public class MainController {
         String fontFamily = (currentUser != null) ? currentUser.getFontFamily() : null;
         String path = MainController.THEMES_MAP.get(theme);
         if (path != null) {
-            java.net.URL url = getClass().getResource(path);
+            URL url = getClass().getResource(path);
             if (url != null) dialog.getDialogPane().getStylesheets().add(url.toExternalForm());
         }
         if (fontFamily != null)
             dialog.getDialogPane().setStyle("-fx-font-family: \"" + fontFamily + "\", sans-serif");
-
         dialog.showAndWait();
     }
+
 
     /**
      * Устанавливает текущего пользователя и мастер-ключ после успешного входа.
